@@ -1,0 +1,65 @@
+﻿<Window x:Class="AcCareerLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AC Career Launcher - Test Race" Height="560" Width="720"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- AC install path -->
+        <GroupBox Grid.Row="0" Header="Assetto Corsa installation" Padding="8">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse..." Width="90" Margin="8,0,0,0" Click="BrowseButton_Click"/>
+                <TextBox x:Name="AcPathBox" VerticalContentAlignment="Center"/>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Car / track selection -->
+        <GroupBox Grid.Row="1" Header="Test race setup" Padding="8" Margin="0,8,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="Car:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CarCombo" Grid.Row="0" Grid.Column="1" Margin="4" IsEditable="False"/>
+                <Label Grid.Row="0" Grid.Column="2" Content="Track:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="TrackCombo" Grid.Row="0" Grid.Column="3" Margin="4" SelectionChanged="TrackCombo_SelectionChanged"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="Layout:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="ConfigCombo" Grid.Row="1" Grid.Column="1" Margin="4"/>
+                <Label Grid.Row="1" Grid.Column="2" Content="Laps:" VerticalAlignment="Center"/>
+                <TextBox x:Name="LapsBox" Grid.Row="1" Grid.Column="3" Margin="4" Text="2"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Margin="4,8,4,0"
+                           TextWrapping="Wrap" Foreground="Gray"
+                           Text="Launches a single-car test session via race.ini. Requires Content Manager + CSP (or the official AC starter) in the selected folder."/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="RefreshButton" Content="Reload cars/tracks" Padding="12,6" Click="RefreshButton_Click"/>
+            <Button x:Name="LaunchButton" Content="Launch test race" Padding="12,6" Margin="8,0,0,0" IsEnabled="False" Click="LaunchButton_Click"/>
+        </StackPanel>
+
+        <!-- Log -->
+        <GroupBox Grid.Row="4" Header="Log" Padding="4" Margin="0,8,0,0">
+            <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="12" BorderThickness="0"/>
+        </GroupBox>
+    </Grid>
+</Window>
