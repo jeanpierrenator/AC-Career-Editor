@@ -13,5 +13,8 @@ public class TestRaceConfig
     public int Laps { get; init; } = 2;
     public int AiCount { get; init; } = 3;
     public int AiLevel { get; init; } = 90;
+    public int StartingPosition { get; init; } = 1;
+    public string DriverName { get; init; } = "Player";
+    public string SessionName { get; init; } = "Test Race";
     public IReadOnlyList<string> AvailableSkins { get; init; } = Array.Empty<string>();
 }

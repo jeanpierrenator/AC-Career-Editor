@@ -4,7 +4,7 @@
 
 **Assetto Corsa Custom Career Mode** — a .NET 8 WPF desktop app that launches Assetto Corsa races directly via `acs.exe` (bypassing the Content Manager menu) and parses post-race standings from `race_out.json`.
 
-Out of scope for now: money system, full garage, car dealership, reward calculation.
+Out of scope for now: multi-race championship series/calendars, car tuning/upgrades, and mixed-class AI opponent grids.
 
 ## Build & run
 
@@ -23,10 +23,15 @@ UI is kept separate from business logic; all game interaction lives in `Services
 ```
 src/AcCareerLauncher/
 ├── Models/
-│   ├── TestRaceConfig.cs       # player car/skin, track/layout, weather, laps, AI count & level
-│   └── RaceResult.cs           # parsed post-race standings (RaceResult / DriverResult)
+│   ├── TestRaceConfig.cs       # player car/skin, track/layout, weather, laps, start pos, AI grid
+│   ├── RaceResult.cs           # parsed post-race standings (RaceResult / DriverResult)
+│   ├── CarInfo.cs              # installed car metadata (name, brand, class, specs, dealership price)
+│   └── CareerProfile.cs        # career profile, owned cars, race history & reward breakdown
 └── Services/
     ├── AcPathService.cs        # AC root validation + car/track/layout/skin/weather enumeration
+    ├── CarCatalogService.cs    # parses ui_car.json metadata and estimates dealership prices
+    ├── CareerService.cs        # persists career state to %AppData%/AcCareerLauncher/career.json
+    ├── RewardCalculator.cs     # computes credit payouts from laps, grid, AI level & position
     ├── RaceIniWriter.cs        # builds and writes race.ini (including [CAR_1..N] AI grid)
     ├── GameLauncher.cs         # resolves and starts acs.exe / AssettoCorsa.exe
     ├── RaceResultReader.cs     # snapshots & parses Documents/Assetto Corsa/out/race_out.json
@@ -46,7 +51,7 @@ src/AcCareerLauncher/
   - `[HEADER] VERSION=2`, `__CM_FEATURE_SET=2`
   - `[RACE]` MODEL, SKIN, TRACK, CONFIG_TRACK (empty for single-layout tracks), CARS (`1 + AiCount`), AI_LEVEL, DRIFT_MODE, RACE_LAPS, FIXED_SETUP, PENALTIES, JUMP_START_PENALTY
   - `[CAR_0]` SETUP, SKIN, MODEL=-, BALLAST, RESTRICTOR, DRIVER_NAME, NATION_CODE, NATIONALITY; `[CAR_1..N]` for AI opponents (`MODEL`, `SKIN`, `AI_LEVEL`, `AI_AGGRESSION`, `DRIVER_NAME`)
-  - `[SESSION_0]` NAME, TYPE (3 = Race), LAPS, DURATION_MINUTES, SPAWN_SET (`START`/`PIT`/`HOTLAP_START`), STARTING_POSITION (`1` = P1)
+  - `[SESSION_0]` NAME, TYPE (3 = Race), LAPS, DURATION_MINUTES, SPAWN_SET (`START`/`PIT`/`HOTLAP_START`), STARTING_POSITION (`1` = P1 through `1 + AiCount`)
   - `[WEATHER]` (`NAME` from `content/weather`, preferring `3_clear`), `[LIGHTING]`, `[TEMPERATURE]`, `[WIND]`, `[DYNAMIC_TRACK]`, `[LAP_INVALIDATOR]`, `[GROOVE]`, `[OPTIONS] USE_MPH`, `[REPLAY]`, `[REMOTE]`, `[RESTART]`, `[BENCHMARK]`, `[AUTOSPAWN]`
 - Car ids come from `content/cars/*` folders containing `ui/ui_car.json` (or `data/*.ini`); multi-layout track ids come from `content/tracks/<id>/ui/<layout>/ui_track.json` (with fallbacks to `models_<layout>.ini` or non-asset subfolders containing `data/`), whereas single-layout tracks return no layouts (`CONFIG_TRACK=`). Skin ids come from `skins/*` subfolders (or empty string if none exist).
 

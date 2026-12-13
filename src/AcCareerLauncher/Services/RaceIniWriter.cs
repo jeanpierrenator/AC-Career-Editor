@@ -37,6 +37,9 @@ public class RaceIniWriter
         var aiCount = Math.Clamp(config.AiCount, 0, 19);
         var totalCars = 1 + aiCount;
         var aiLevel = Math.Clamp(config.AiLevel, 50, 100);
+        var startingPosition = Math.Clamp(config.StartingPosition, 1, totalCars);
+        var driverName = string.IsNullOrWhiteSpace(config.DriverName) ? "Player" : config.DriverName.Trim();
+        var sessionName = string.IsNullOrWhiteSpace(config.SessionName) ? "Test Race" : config.SessionName.Trim();
 
         sb.AppendLine("[HEADER]");
         sb.AppendLine("VERSION=2");
@@ -65,7 +68,7 @@ public class RaceIniWriter
         sb.AppendLine("MODEL_CONFIG=");
         sb.AppendLine("BALLAST=0");
         sb.AppendLine("RESTRICTOR=0");
-        sb.AppendLine("DRIVER_NAME=Player");
+        sb.AppendLine($"DRIVER_NAME={driverName}");
         sb.AppendLine("NATION_CODE=GBR");
         sb.AppendLine("NATIONALITY=gb");
         sb.AppendLine();
@@ -89,12 +92,12 @@ public class RaceIniWriter
         }
 
         sb.AppendLine("[SESSION_0]");
-        sb.AppendLine("NAME=Test Race");
+        sb.AppendLine($"NAME={sessionName}");
         sb.AppendLine("TYPE=3"); // 3 = Race (see actools SessionType enum)
         sb.AppendLine($"LAPS={laps}");
         sb.AppendLine("DURATION_MINUTES=0");
         sb.AppendLine("SPAWN_SET=START");
-        sb.AppendLine("STARTING_POSITION=1");
+        sb.AppendLine($"STARTING_POSITION={startingPosition.ToString(CultureInfo.InvariantCulture)}");
         sb.AppendLine();
 
         sb.AppendLine("[WEATHER]");

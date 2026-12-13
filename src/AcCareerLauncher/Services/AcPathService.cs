@@ -124,26 +124,36 @@ public class AcPathService
     }
 
     /// <summary>
-    /// Resolves an installed weather preset from content/weather, preferring "3_clear".
+    /// Lists all weather preset folders in content/weather, ordered alphabetically.
     /// </summary>
-    public string GetDefaultWeatherId(string acRoot)
+    public IReadOnlyList<string> ListWeathers(string acRoot)
     {
         var weatherDir = Path.Combine(acRoot, "content", "weather");
         if (!Directory.Exists(weatherDir))
         {
-            return "3_clear";
-        }
-
-        if (Directory.Exists(Path.Combine(weatherDir, "3_clear")))
-        {
-            return "3_clear";
+            return Array.Empty<string>();
         }
 
         return Directory.GetDirectories(weatherDir)
             .Select(Path.GetFileName)
             .Where(name => !string.IsNullOrEmpty(name))
+            .Cast<string>()
             .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
-            .FirstOrDefault() ?? "3_clear";
+            .ToList();
+    }
+
+    /// <summary>
+    /// Resolves an installed weather preset from content/weather, preferring "3_clear".
+    /// </summary>
+    public string GetDefaultWeatherId(string acRoot)
+    {
+        var weathers = ListWeathers(acRoot);
+        if (weathers.Contains("3_clear", StringComparer.OrdinalIgnoreCase))
+        {
+            return "3_clear";
+        }
+
+        return weathers.FirstOrDefault() ?? "3_clear";
     }
 
     private enum ContentKind
