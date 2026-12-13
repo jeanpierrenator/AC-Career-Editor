@@ -33,6 +33,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Label Grid.Row="0" Grid.Column="0" Content="Car:" VerticalAlignment="Center"/>
@@ -45,9 +46,14 @@
                 <Label Grid.Row="1" Grid.Column="2" Content="Laps:" VerticalAlignment="Center"/>
                 <TextBox x:Name="LapsBox" Grid.Row="1" Grid.Column="3" Margin="4" Text="2"/>
 
-                <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Margin="4,8,4,0"
+                <Label Grid.Row="2" Grid.Column="0" Content="AI Cars (0-19):" VerticalAlignment="Center"/>
+                <TextBox x:Name="AiCountBox" Grid.Row="2" Grid.Column="1" Margin="4" Text="3"/>
+                <Label Grid.Row="2" Grid.Column="2" Content="AI Level (50-100):" VerticalAlignment="Center"/>
+                <TextBox x:Name="AiLevelBox" Grid.Row="2" Grid.Column="3" Margin="4" Text="90"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Margin="4,8,4,0"
                            TextWrapping="Wrap" Foreground="Gray"
-                           Text="Launches a single-car test session via race.ini. Requires Content Manager + CSP (or the official AC starter) in the selected folder."/>
+                           Text="Writes race.ini, launches acs.exe directly (bypassing Content Manager), and reads post-race standings from race_out.json."/>
             </Grid>
         </GroupBox>
 

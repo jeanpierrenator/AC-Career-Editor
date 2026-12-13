@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using AcCareerLauncher.Models;
@@ -14,8 +16,10 @@ public partial class MainWindow : Window
     private readonly AcPathService _pathService = new();
     private readonly RaceIniWriter _iniWriter = new();
     private readonly GameLauncher _launcher = new();
+    private readonly RaceResultReader _resultReader = new();
     private readonly LogService _log = new();
     private AppSettings _settings;
+    private CancellationTokenSource? _monitorCts;
 
     public MainWindow()
     {
@@ -33,6 +37,13 @@ public partial class MainWindow : Window
         }
 
         ValidateAcPath(log: false);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _monitorCts?.Cancel();
+        _monitorCts?.Dispose();
+        base.OnClosed(e);
     }
 
     private void BrowseButton_Click(object sender, RoutedEventArgs e)
@@ -164,6 +175,18 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (!int.TryParse(AiCountBox.Text.Trim(), out var aiCount) || aiCount < 0 || aiCount > 19)
+            {
+                _log.Error("AI Cars must be a number between 0 and 19.");
+                return;
+            }
+
+            if (!int.TryParse(AiLevelBox.Text.Trim(), out var aiLevel) || aiLevel < 50 || aiLevel > 100)
+            {
+                _log.Error("AI Level must be a number between 50 and 100.");
+                return;
+            }
+
             var acRoot = AcPathBox.Text.Trim();
             var carId = CarCombo.SelectedItem as string ?? throw new InvalidOperationException("No car selected.");
             var trackId = TrackCombo.SelectedItem as string ?? throw new InvalidOperationException("No track selected.");
@@ -171,42 +194,163 @@ public partial class MainWindow : Window
             var trackConfigId = string.IsNullOrEmpty(selectedLayout) || selectedLayout == DefaultLayoutLabel
                 ? string.Empty
                 : selectedLayout;
+            var skins = _pathService.ListCarSkins(acRoot, carId);
 
             var config = new TestRaceConfig
             {
                 CarId = carId,
-                SkinId = _pathService.GetDefaultSkinId(acRoot, carId),
+                SkinId = skins.FirstOrDefault() ?? string.Empty,
                 TrackId = trackId,
                 TrackConfigId = trackConfigId,
                 WeatherId = _pathService.GetDefaultWeatherId(acRoot),
-                Laps = laps
+                Laps = laps,
+                AiCount = aiCount,
+                AiLevel = aiLevel,
+                AvailableSkins = skins
             };
 
             _iniWriter.Write(config);
             var layoutDisplay = string.IsNullOrEmpty(config.TrackConfigId) ? DefaultLayoutLabel : config.TrackConfigId;
             _log.Info($"race.ini written to {_iniWriter.GetRaceIniPath()}");
-            _log.Info($"Session: {config.CarId} (skin: '{config.SkinId}') @ {config.TrackId}/{layoutDisplay}, weather: {config.WeatherId}, {config.Laps} lap(s).");
+            _log.Info($"Session: {config.CarId} (skin: '{config.SkinId}') @ {config.TrackId}/{layoutDisplay}, weather: {config.WeatherId}, {config.Laps} lap(s), {config.AiCount} AI @ {config.AiLevel}%.");
 
             var starterExe = _launcher.ResolveStarterExe(acRoot)
                                ?? throw new InvalidOperationException("Neither acs.exe nor AssettoCorsa.exe found in the AC folder.");
 
+            _monitorCts?.Cancel();
+            _monitorCts?.Dispose();
+            _monitorCts = new CancellationTokenSource();
+            var ct = _monitorCts.Token;
+
+            var lastSnapshot = _resultReader.CaptureSnapshot();
             using var process = _launcher.Launch(acRoot, starterExe);
             var exeName = Path.GetFileName(starterExe);
             _log.Info($"Started {exeName} (PID {process.Id}).");
 
-            await process.WaitForExitAsync();
-            if (process.ExitCode == 0)
-            {
-                _log.Info($"{exeName} exited normally (code 0).");
-            }
-            else
-            {
-                _log.Error($"{exeName} exited with code {process.ExitCode}. Check Documents\\Assetto Corsa\\logs\\log.txt or the latest .report file for details.");
-            }
+            await MonitorSessionAsync(process, exeName, lastSnapshot, ct);
+        }
+        catch (OperationCanceledException)
+        {
+            // Replaced by a newer launch.
         }
         catch (Exception ex)
         {
             _log.Error(ex.Message);
+        }
+    }
+
+    private async Task MonitorSessionAsync(
+        Process process,
+        string exeName,
+        RaceResultReader.FileSnapshot lastSnapshot,
+        CancellationToken ct)
+    {
+        var resultLogged = false;
+        DateTime? resultDetectedAtUtc = null;
+        var hungWarningLogged = false;
+
+        while (!ct.IsCancellationRequested)
+        {
+            var currentSnapshot = _resultReader.CaptureSnapshot();
+            var fileChanged = (!lastSnapshot.Existed && currentSnapshot.Existed)
+                              || currentSnapshot.LastWriteTimeUtc > lastSnapshot.LastWriteTimeUtc
+                              || currentSnapshot.Length != lastSnapshot.Length;
+
+            if (fileChanged)
+            {
+                // Brief settle delay in case Assetto Corsa is still flushing race_out.json.
+                await Task.Delay(300, ct);
+                if (TryLogUpdatedResult(ref lastSnapshot))
+                {
+                    resultLogged = true;
+                    resultDetectedAtUtc ??= DateTime.UtcNow;
+                }
+            }
+
+            if (process.HasExited)
+            {
+                await Task.Delay(300, ct);
+                if (TryLogUpdatedResult(ref lastSnapshot))
+                {
+                    resultLogged = true;
+                }
+
+                if (process.ExitCode == 0)
+                {
+                    _log.Info($"{exeName} exited normally (code 0).");
+                    if (!resultLogged)
+                    {
+                        _log.Info("No updated race_out.json found (session exited before completion).");
+                    }
+                }
+                else
+                {
+                    _log.Error($"{exeName} exited with code {process.ExitCode}. Check Documents\\Assetto Corsa\\logs\\log.txt or the latest .report file for details.");
+                }
+
+                return;
+            }
+
+            if (resultLogged && !hungWarningLogged && resultDetectedAtUtc.HasValue
+                && (DateTime.UtcNow - resultDetectedAtUtc.Value).TotalSeconds >= 5)
+            {
+                hungWarningLogged = true;
+                _log.Info($"race_out.json already captured; {exeName} (PID {process.Id}) is still running in the background.");
+            }
+
+            await Task.Delay(500, ct);
+        }
+    }
+
+    private bool TryLogUpdatedResult(ref RaceResultReader.FileSnapshot lastSnapshot)
+    {
+        try
+        {
+            var result = _resultReader.TryReadUpdatedResult(lastSnapshot);
+            if (result is null)
+            {
+                return false;
+            }
+
+            lastSnapshot = _resultReader.CaptureSnapshot();
+            LogRaceResult(result);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or JsonException)
+        {
+            // File may still be written by acs.exe; the next poll tick will retry.
+            return false;
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"Failed to parse race_out.json: {ex.Message}");
+            lastSnapshot = _resultReader.CaptureSnapshot();
+            return true;
+        }
+    }
+
+    private void LogRaceResult(RaceResult result)
+    {
+        if (result.Standings.Count == 0)
+        {
+            _log.Info("race_out.json updated, but contained no driver standings.");
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(result.RawRaceResultInfo))
+        {
+            _log.Info($"[Debug] {result.RawRaceResultInfo}");
+        }
+
+        if (result.PlayerResult is { } player)
+        {
+            _log.Info($"Result: P{player.Position}/{result.Standings.Count} — Laps: {player.LapsCompleted}, Best: {RaceResultReader.FormatLapTime(player.BestLapMs)}, Total: {RaceResultReader.FormatLapTime(player.TotalTimeMs)}");
+        }
+
+        foreach (var entry in result.Standings)
+        {
+            var marker = entry.IsPlayer ? " (YOU)" : string.Empty;
+            _log.Info($"  #{entry.Position} {entry.DriverName}{marker} | Laps: {entry.LapsCompleted} | Best: {RaceResultReader.FormatLapTime(entry.BestLapMs)} | Total: {RaceResultReader.FormatLapTime(entry.TotalTimeMs)}");
         }
     }
 }

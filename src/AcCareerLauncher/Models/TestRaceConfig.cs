@@ -1,7 +1,7 @@
 namespace AcCareerLauncher.Models;
 
 /// <summary>
-/// Everything needed to build a minimal test race: one car, one track layout, a lap count.
+/// Everything needed to build a race session: player car/skin, track/layout, weather, laps, and AI grid.
 /// </summary>
 public class TestRaceConfig
 {
@@ -11,4 +11,7 @@ public class TestRaceConfig
     public required string TrackConfigId { get; init; }
     public string WeatherId { get; init; } = "3_clear";
     public int Laps { get; init; } = 2;
+    public int AiCount { get; init; } = 3;
+    public int AiLevel { get; init; } = 90;
+    public IReadOnlyList<string> AvailableSkins { get; init; } = Array.Empty<string>();
 }

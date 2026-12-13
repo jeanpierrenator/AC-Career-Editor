@@ -2,9 +2,9 @@
 
 ## Project overview
 
-**Assetto Corsa Custom Career Mode** — a minimal .NET 8 WPF desktop app that launches a single test race in Assetto Corsa via Content Manager / CSP. It writes a `race.ini` session file and starts the game executable directly, bypassing the CM menu.
+**Assetto Corsa Custom Career Mode** — a .NET 8 WPF desktop app that launches Assetto Corsa races directly via `acs.exe` (bypassing the Content Manager menu) and parses post-race standings from `race_out.json`.
 
-Out of scope for now: money system, full garage, reward calculation.
+Out of scope for now: money system, full garage, car dealership, reward calculation.
 
 ## Build & run
 
@@ -22,11 +22,14 @@ UI is kept separate from business logic; all game interaction lives in `Services
 
 ```
 src/AcCareerLauncher/
-├── Models/TestRaceConfig.cs    # car, skin, track, layout, laps (immutable record-style)
+├── Models/
+│   ├── TestRaceConfig.cs       # player car/skin, track/layout, weather, laps, AI count & level
+│   └── RaceResult.cs           # parsed post-race standings (RaceResult / DriverResult)
 └── Services/
-    ├── AcPathService.cs        # AC root validation + car/track/config/skin enumeration
-    ├── RaceIniWriter.cs        # builds and writes race.ini
+    ├── AcPathService.cs        # AC root validation + car/track/layout/skin/weather enumeration
+    ├── RaceIniWriter.cs        # builds and writes race.ini (including [CAR_1..N] AI grid)
     ├── GameLauncher.cs         # resolves and starts acs.exe / AssettoCorsa.exe
+    ├── RaceResultReader.cs     # snapshots & parses Documents/Assetto Corsa/out/race_out.json
     ├── AppSettings.cs          # persists AC path to %AppData%/AcCareerLauncher/settings.json
     └── LogService.cs           # event-based log sink consumed by MainWindow
 ```
@@ -36,15 +39,16 @@ src/AcCareerLauncher/
 ## Domain knowledge (Assetto Corsa / Content Manager)
 
 - **race.ini location**: `Documents/Assetto Corsa/cfg/race.ini` (NOT the AC install folder). Written fresh on every launch.
-- **Launch mechanism**: write race.ini → start `acs.exe` (SSE starter) with working directory = AC root. CSP reads race.ini and joins that session. Fallback: official `AssettoCorsa.exe`.
+- **race_out.json location**: `Documents/Assetto Corsa/out/race_out.json`. AC only writes this file when a session exits and overwrites it on the next session; `RaceResultReader` snapshots its timestamp/size before launch and parses it only if updated after `acs.exe` exits.
+- **Launch mechanism**: write race.ini → snapshot `race_out.json` → start `acs.exe` (SSE starter) with working directory = AC root. CSP hooks `acs.exe` directly via DLLs in the AC root without needing Content Manager open. Fallback: official `AssettoCorsa.exe`.
 - **AC root validation** (mirrors Content Manager): folder must contain `content/cars`, `apps`, and `acs.exe` or `acs_pro.exe`.
-- **race.ini format** (matches actools, `gro-ove/actools` on GitHub — the authoritative reference):
+- **race.ini format** (matches actools / Kunos INI conventions):
   - `[HEADER] VERSION=2`, `__CM_FEATURE_SET=2`
-  - `[RACE]` MODEL, SKIN, TRACK, CONFIG_TRACK, CARS, AI_LEVEL, RACE_LAPS, FIXED_SETUP, PENALTIES, JUMP_START_PENALTY
-  - `[CAR_0]` SETUP, SKIN, MODEL=-, DRIVER_NAME, NATION_CODE, NATIONALITY
-  - `[SESSION_0]` NAME, TYPE (3 = Race), LAPS, DURATION_MINUTES, SPAWN_SET (`START`/`PIT`/`HOTLAP_START`), STARTING_POSITION
-  - `[GROOVE]`, `[OPTIONS] USE_MPH`
-- Car ids come from `content/cars/*` folders containing `ui_car.json`; track layouts are subfolders of the track folder; default skin is the first `skins/` subfolder or `id_default`.
+  - `[RACE]` MODEL, SKIN, TRACK, CONFIG_TRACK (empty for single-layout tracks), CARS (`1 + AiCount`), AI_LEVEL, DRIFT_MODE, RACE_LAPS, FIXED_SETUP, PENALTIES, JUMP_START_PENALTY
+  - `[CAR_0]` SETUP, SKIN, MODEL=-, BALLAST, RESTRICTOR, DRIVER_NAME, NATION_CODE, NATIONALITY; `[CAR_1..N]` for AI opponents (`MODEL`, `SKIN`, `AI_LEVEL`, `AI_AGGRESSION`, `DRIVER_NAME`)
+  - `[SESSION_0]` NAME, TYPE (3 = Race), LAPS, DURATION_MINUTES, SPAWN_SET (`START`/`PIT`/`HOTLAP_START`), STARTING_POSITION (`1` = P1)
+  - `[WEATHER]` (`NAME` from `content/weather`, preferring `3_clear`), `[LIGHTING]`, `[TEMPERATURE]`, `[WIND]`, `[DYNAMIC_TRACK]`, `[LAP_INVALIDATOR]`, `[GROOVE]`, `[OPTIONS] USE_MPH`, `[REPLAY]`, `[REMOTE]`, `[RESTART]`, `[BENCHMARK]`, `[AUTOSPAWN]`
+- Car ids come from `content/cars/*` folders containing `ui/ui_car.json` (or `data/*.ini`); multi-layout track ids come from `content/tracks/<id>/ui/<layout>/ui_track.json` (with fallbacks to `models_<layout>.ini` or non-asset subfolders containing `data/`), whereas single-layout tracks return no layouts (`CONFIG_TRACK=`). Skin ids come from `skins/*` subfolders (or empty string if none exist).
 
 ## Conventions
 

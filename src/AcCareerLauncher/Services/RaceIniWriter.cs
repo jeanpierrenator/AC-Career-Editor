@@ -34,6 +34,9 @@ public class RaceIniWriter
         var sb = new StringBuilder();
 
         var laps = config.Laps.ToString(CultureInfo.InvariantCulture);
+        var aiCount = Math.Clamp(config.AiCount, 0, 19);
+        var totalCars = 1 + aiCount;
+        var aiLevel = Math.Clamp(config.AiLevel, 50, 100);
 
         sb.AppendLine("[HEADER]");
         sb.AppendLine("VERSION=2");
@@ -46,8 +49,8 @@ public class RaceIniWriter
         sb.AppendLine($"SKIN={config.SkinId}");
         sb.AppendLine($"TRACK={config.TrackId}");
         sb.AppendLine($"CONFIG_TRACK={config.TrackConfigId}");
-        sb.AppendLine("CARS=1");
-        sb.AppendLine("AI_LEVEL=90");
+        sb.AppendLine($"CARS={totalCars.ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"AI_LEVEL={aiLevel.ToString(CultureInfo.InvariantCulture)}");
         sb.AppendLine("DRIFT_MODE=0");
         sb.AppendLine($"RACE_LAPS={laps}");
         sb.AppendLine("FIXED_SETUP=0");
@@ -66,6 +69,24 @@ public class RaceIniWriter
         sb.AppendLine("NATION_CODE=GBR");
         sb.AppendLine("NATIONALITY=gb");
         sb.AppendLine();
+
+        for (var i = 1; i <= aiCount; i++)
+        {
+            var aiSkin = ResolveAiSkin(config, i);
+            sb.AppendLine($"[CAR_{i.ToString(CultureInfo.InvariantCulture)}]");
+            sb.AppendLine("SETUP=");
+            sb.AppendLine($"SKIN={aiSkin}");
+            sb.AppendLine($"MODEL={config.CarId}");
+            sb.AppendLine("MODEL_CONFIG=");
+            sb.AppendLine($"AI_LEVEL={aiLevel.ToString(CultureInfo.InvariantCulture)}");
+            sb.AppendLine("AI_AGGRESSION=0");
+            sb.AppendLine("BALLAST=0");
+            sb.AppendLine("RESTRICTOR=0");
+            sb.AppendLine($"DRIVER_NAME=AI Driver {i.ToString(CultureInfo.InvariantCulture)}");
+            sb.AppendLine("NATION_CODE=ITA");
+            sb.AppendLine("NATIONALITY=it");
+            sb.AppendLine();
+        }
 
         sb.AppendLine("[SESSION_0]");
         sb.AppendLine("NAME=Test Race");
@@ -139,5 +160,15 @@ public class RaceIniWriter
         sb.AppendLine();
 
         return sb.ToString();
+    }
+
+    private static string ResolveAiSkin(TestRaceConfig config, int index)
+    {
+        if (config.AvailableSkins.Count == 0)
+        {
+            return config.SkinId;
+        }
+
+        return config.AvailableSkins[index % config.AvailableSkins.Count];
     }
 }

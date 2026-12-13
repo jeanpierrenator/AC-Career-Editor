@@ -96,24 +96,31 @@ public class AcPathService
     }
 
     /// <summary>
+    /// Lists all skin folder ids for a car, ordered alphabetically.
+    /// </summary>
+    public IReadOnlyList<string> ListCarSkins(string acRoot, string carId)
+    {
+        var skinsDir = Path.Combine(acRoot, "content", "cars", carId, "skins");
+        if (!Directory.Exists(skinsDir))
+        {
+            return Array.Empty<string>();
+        }
+
+        return Directory.GetDirectories(skinsDir)
+            .Select(Path.GetFileName)
+            .Where(name => !string.IsNullOrEmpty(name))
+            .Cast<string>()
+            .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    /// <summary>
     /// Skins are the subfolders of the car folder. Returns empty string when no skin folders exist,
     /// so race.ini leaves SKIN= blank instead of passing a non-existent folder name.
     /// </summary>
     public string GetDefaultSkinId(string acRoot, string carId)
     {
-        var skinsDir = Path.Combine(acRoot, "content", "cars", carId, "skins");
-        if (!Directory.Exists(skinsDir))
-        {
-            return string.Empty;
-        }
-
-        var first = Directory.GetDirectories(skinsDir)
-            .Select(Path.GetFileName)
-            .Where(name => !string.IsNullOrEmpty(name))
-            .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
-            .FirstOrDefault();
-
-        return first ?? string.Empty;
+        return ListCarSkins(acRoot, carId).FirstOrDefault() ?? string.Empty;
     }
 
     /// <summary>
