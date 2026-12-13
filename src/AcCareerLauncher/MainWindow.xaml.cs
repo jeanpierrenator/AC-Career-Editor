@@ -9,6 +9,8 @@ namespace AcCareerLauncher;
 
 public partial class MainWindow : Window
 {
+    private const string DefaultLayoutLabel = "(default)";
+
     private readonly AcPathService _pathService = new();
     private readonly RaceIniWriter _iniWriter = new();
     private readonly GameLauncher _launcher = new();
@@ -130,21 +132,29 @@ public partial class MainWindow : Window
         var trackId = TrackCombo.SelectedItem as string;
         if (trackId is null)
         {
+            ConfigCombo.IsEnabled = false;
             return;
         }
 
-        foreach (var config in _pathService.ListTrackConfigs(AcPathBox.Text.Trim(), trackId))
+        var configs = _pathService.ListTrackConfigs(AcPathBox.Text.Trim(), trackId);
+        if (configs.Count == 0)
+        {
+            ConfigCombo.Items.Add(DefaultLayoutLabel);
+            ConfigCombo.SelectedIndex = 0;
+            ConfigCombo.IsEnabled = false;
+            return;
+        }
+
+        foreach (var config in configs)
         {
             ConfigCombo.Items.Add(config);
         }
 
-        if (ConfigCombo.Items.Count > 0)
-        {
-            ConfigCombo.SelectedIndex = 0;
-        }
+        ConfigCombo.IsEnabled = true;
+        ConfigCombo.SelectedIndex = 0;
     }
 
-    private void LaunchButton_Click(object sender, RoutedEventArgs e)
+    private async void LaunchButton_Click(object sender, RoutedEventArgs e)
     {
         try
         {
@@ -154,27 +164,45 @@ public partial class MainWindow : Window
                 return;
             }
 
+            var acRoot = AcPathBox.Text.Trim();
             var carId = CarCombo.SelectedItem as string ?? throw new InvalidOperationException("No car selected.");
+            var trackId = TrackCombo.SelectedItem as string ?? throw new InvalidOperationException("No track selected.");
+            var selectedLayout = ConfigCombo.SelectedItem as string;
+            var trackConfigId = string.IsNullOrEmpty(selectedLayout) || selectedLayout == DefaultLayoutLabel
+                ? string.Empty
+                : selectedLayout;
 
             var config = new TestRaceConfig
             {
                 CarId = carId,
-                SkinId = _pathService.GetDefaultSkinId(AcPathBox.Text.Trim(), carId),
-                TrackId = TrackCombo.SelectedItem as string ?? throw new InvalidOperationException("No track selected."),
-                TrackConfigId = ConfigCombo.SelectedItem as string ?? throw new InvalidOperationException("No track layout selected."),
+                SkinId = _pathService.GetDefaultSkinId(acRoot, carId),
+                TrackId = trackId,
+                TrackConfigId = trackConfigId,
+                WeatherId = _pathService.GetDefaultWeatherId(acRoot),
                 Laps = laps
             };
 
             _iniWriter.Write(config);
+            var layoutDisplay = string.IsNullOrEmpty(config.TrackConfigId) ? DefaultLayoutLabel : config.TrackConfigId;
             _log.Info($"race.ini written to {_iniWriter.GetRaceIniPath()}");
-            _log.Info($"Session: {config.CarId} @ {config.TrackId}/{config.TrackConfigId}, {config.Laps} lap(s).");
+            _log.Info($"Session: {config.CarId} (skin: '{config.SkinId}') @ {config.TrackId}/{layoutDisplay}, weather: {config.WeatherId}, {config.Laps} lap(s).");
 
-            var starterExe = _launcher.ResolveStarterExe(AcPathBox.Text.Trim())
+            var starterExe = _launcher.ResolveStarterExe(acRoot)
                                ?? throw new InvalidOperationException("Neither acs.exe nor AssettoCorsa.exe found in the AC folder.");
 
-            var process = _launcher.Launch(AcPathBox.Text.Trim(), starterExe);
-            _log.Info($"Started {Path.GetFileName(starterExe)} (PID {process.Id}).");
-            _log.Info("If nothing happens, check that Content Manager and CSP are installed in this AC folder.");
+            using var process = _launcher.Launch(acRoot, starterExe);
+            var exeName = Path.GetFileName(starterExe);
+            _log.Info($"Started {exeName} (PID {process.Id}).");
+
+            await process.WaitForExitAsync();
+            if (process.ExitCode == 0)
+            {
+                _log.Info($"{exeName} exited normally (code 0).");
+            }
+            else
+            {
+                _log.Error($"{exeName} exited with code {process.ExitCode}. Check Documents\\Assetto Corsa\\logs\\log.txt or the latest .report file for details.");
+            }
         }
         catch (Exception ex)
         {

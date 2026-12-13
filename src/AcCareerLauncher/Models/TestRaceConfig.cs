@@ -9,5 +9,6 @@ public class TestRaceConfig
     public required string SkinId { get; init; }
     public required string TrackId { get; init; }
     public required string TrackConfigId { get; init; }
+    public string WeatherId { get; init; } = "3_clear";
     public int Laps { get; init; } = 2;
 }

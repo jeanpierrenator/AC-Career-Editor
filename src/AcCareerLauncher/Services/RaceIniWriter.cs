@@ -33,29 +33,31 @@ public class RaceIniWriter
     {
         var sb = new StringBuilder();
 
+        var laps = config.Laps.ToString(CultureInfo.InvariantCulture);
+
         sb.AppendLine("[HEADER]");
         sb.AppendLine("VERSION=2");
         sb.AppendLine("__CM_FEATURE_SET=2");
         sb.AppendLine();
 
         sb.AppendLine("[RACE]");
-        sb.AppendLine($"MODEL={config.CarId.ToLowerInvariant()}");
+        sb.AppendLine($"MODEL={config.CarId}");
         sb.AppendLine("MODEL_CONFIG=");
-        sb.AppendLine($"SKIN={config.SkinId.ToLowerInvariant()}");
-        sb.AppendLine($"TRACK={config.TrackId.ToLowerInvariant()}");
-        sb.AppendLine($"CONFIG_TRACK={config.TrackConfigId.ToLowerInvariant()}");
+        sb.AppendLine($"SKIN={config.SkinId}");
+        sb.AppendLine($"TRACK={config.TrackId}");
+        sb.AppendLine($"CONFIG_TRACK={config.TrackConfigId}");
         sb.AppendLine("CARS=1");
         sb.AppendLine("AI_LEVEL=90");
-        sb.AppendLine("DRIFT_MODE=false");
-        sb.AppendLine($"RACE_LAPS={config.Laps.ToString(CultureInfo.InvariantCulture)}");
-        sb.AppendLine("FIXED_SETUP=false");
-        sb.AppendLine("PENALTIES=true");
+        sb.AppendLine("DRIFT_MODE=0");
+        sb.AppendLine($"RACE_LAPS={laps}");
+        sb.AppendLine("FIXED_SETUP=0");
+        sb.AppendLine("PENALTIES=1");
         sb.AppendLine("JUMP_START_PENALTY=0");
         sb.AppendLine();
 
         sb.AppendLine("[CAR_0]");
         sb.AppendLine("SETUP=");
-        sb.AppendLine($"SKIN={config.SkinId.ToLowerInvariant()}");
+        sb.AppendLine($"SKIN={config.SkinId}");
         sb.AppendLine("MODEL=-");
         sb.AppendLine("MODEL_CONFIG=");
         sb.AppendLine("BALLAST=0");
@@ -68,10 +70,42 @@ public class RaceIniWriter
         sb.AppendLine("[SESSION_0]");
         sb.AppendLine("NAME=Test Race");
         sb.AppendLine("TYPE=3"); // 3 = Race (see actools SessionType enum)
-        sb.AppendLine($"LAPS={config.Laps.ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"LAPS={laps}");
         sb.AppendLine("DURATION_MINUTES=0");
         sb.AppendLine("SPAWN_SET=START");
-        sb.AppendLine("STARTING_POSITION=0");
+        sb.AppendLine("STARTING_POSITION=1");
+        sb.AppendLine();
+
+        sb.AppendLine("[WEATHER]");
+        sb.AppendLine($"NAME={config.WeatherId}");
+        sb.AppendLine();
+
+        sb.AppendLine("[LIGHTING]");
+        sb.AppendLine("SUN_ANGLE=16");
+        sb.AppendLine("TIME_MULT=1");
+        sb.AppendLine("CLOUD_SPEED=0.2");
+        sb.AppendLine();
+
+        sb.AppendLine("[TEMPERATURE]");
+        sb.AppendLine("AMBIENT=20");
+        sb.AppendLine("ROAD=26");
+        sb.AppendLine();
+
+        sb.AppendLine("[WIND]");
+        sb.AppendLine("SPEED_KMH_MIN=0");
+        sb.AppendLine("SPEED_KMH_MAX=0");
+        sb.AppendLine("DIRECTION_DEG=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[DYNAMIC_TRACK]");
+        sb.AppendLine("SESSION_START=98");
+        sb.AppendLine("RANDOMNESS=0");
+        sb.AppendLine("SESSION_TRANSFER=80");
+        sb.AppendLine("LAP_GAIN=30");
+        sb.AppendLine();
+
+        sb.AppendLine("[LAP_INVALIDATOR]");
+        sb.AppendLine("ALLOWED_TYRES_OUT=-1");
         sb.AppendLine();
 
         sb.AppendLine("[GROOVE]");
@@ -81,7 +115,27 @@ public class RaceIniWriter
         sb.AppendLine();
 
         sb.AppendLine("[OPTIONS]");
-        sb.AppendLine("USE_MPH=false");
+        sb.AppendLine("USE_MPH=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[REPLAY]");
+        sb.AppendLine("ACTIVE=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[REMOTE]");
+        sb.AppendLine("ACTIVE=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[RESTART]");
+        sb.AppendLine("ACTIVE=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[BENCHMARK]");
+        sb.AppendLine("ACTIVE=0");
+        sb.AppendLine();
+
+        sb.AppendLine("[AUTOSPAWN]");
+        sb.AppendLine("ACTIVE=1");
         sb.AppendLine();
 
         return sb.ToString();
