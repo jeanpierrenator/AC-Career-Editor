@@ -1,0 +1,819 @@
+<Window x:Class="AcCareerEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AC Career Editor" Height="820" Width="1320" MinHeight="650" MinWidth="1020"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- AC install path -->
+        <GroupBox Grid.Row="0" Header="Assetto Corsa installation" Padding="6">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="BrowseAcButton" DockPanel.Dock="Right" Content="Browse..." Width="85" Margin="6,0,0,0" Click="BrowseAcButton_Click"/>
+                <Button x:Name="ReloadAcButton" DockPanel.Dock="Right" Content="Reload AC" Width="85" Margin="6,0,0,0" Click="ReloadAcButton_Click"/>
+                <TextBlock x:Name="AcSummaryText" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="#555" Text="No AC folder loaded"/>
+                <TextBox x:Name="AcPathBox" VerticalContentAlignment="Center"/>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Career pack toolbar -->
+        <GroupBox Grid.Row="1" Header="Career pack folder" Padding="6" Margin="0,6,0,0">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="NewCareerButton" Content="New Career..." Margin="6,0,0,0" Click="NewCareerButton_Click"/>
+                    <Button x:Name="OpenCareerButton" Content="Open Career..." Margin="6,0,0,0" Click="OpenCareerButton_Click"/>
+                    <Button x:Name="SaveAllButton" Content="Save All" FontWeight="SemiBold" Margin="6,0,0,0" IsEnabled="False" Click="SaveAllButton_Click"/>
+                    <Button x:Name="ValidateButton" Content="Validate" Margin="6,0,0,0" IsEnabled="False" Click="ValidateButton_Click"/>
+                    <Button x:Name="OpenFolderButton" Content="Open Folder" Margin="6,0,0,0" IsEnabled="False" Click="OpenFolderButton_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="DirtyBadge" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,4,0"
+                           FontWeight="SemiBold" Foreground="#B45309" Text="" />
+                <TextBox x:Name="CareerPathBox" IsReadOnly="True" VerticalContentAlignment="Center" Background="#F7F7F7"/>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Main Editor Tabs -->
+        <TabControl x:Name="EditorTabs" Grid.Row="2" Margin="0,8,0,0" IsEnabled="False">
+            <!-- Tab 1: Career Info -->
+            <TabItem Header="Career Info (career.json)">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Career Manifest" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Label Grid.Row="0" Grid.Column="0" Content="Career ID:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CareerIdBox" Grid.Row="0" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Content="Name:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CareerNameBox" Grid.Row="1" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" Content="Author:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CareerAuthorBox" Grid.Row="2" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="3" Grid.Column="0" Content="Version:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CareerVersionBox" Grid.Row="3" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="4" Grid.Column="0" Content="Starting Credits:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CareerStartingCreditsBox" Grid.Row="4" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="5" Grid.Column="0" Content="Starter Car (opt):" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="StarterCarCombo" Grid.Row="5" Grid.Column="1" Margin="4"
+                                      DisplayMemberPath="Label" SelectionChanged="StarterCarCombo_SelectionChanged"/>
+
+                            <Label Grid.Row="6" Grid.Column="0" Content="Cars File:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="CarsFileBox" Grid.Row="6" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="7" Grid.Column="0" Content="Save File:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="SaveFileBox" Grid.Row="7" Grid.Column="1" Margin="4" TextChanged="ManifestField_Changed"/>
+
+                            <Label Grid.Row="8" Grid.Column="0" Content="Description:" VerticalAlignment="Top" Margin="0,6,0,0"/>
+                            <TextBox x:Name="CareerDescriptionBox" Grid.Row="8" Grid.Column="1" Margin="4"
+                                     Height="100" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                     TextChanged="ManifestField_Changed"/>
+                        </Grid>
+
+                        <Border Background="#F0F6FC" BorderBrush="#BFD7EE" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,14,0,0">
+                            <StackPanel>
+                                <TextBlock Text="AI-Friendly Career Structure" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#334155" FontSize="12"
+                                           Text="career.json lists all championships. cars.json defines the full car catalog with prices and availability (NewOnly, AftermarketOnly, NewAndAftermarket, PrizeOnly). Each championship lives in championships/*.json. The launcher stores player progress in save.json inside this same folder."/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="0" Header="Summary" Padding="10">
+                            <StackPanel>
+                                <TextBlock x:Name="SummaryCarsText" FontSize="13" Margin="0,0,0,4" Text="Cars in career: 0"/>
+                                <TextBlock x:Name="SummaryAvailabilityText" Foreground="#555" Margin="0,0,0,4" Text="New: 0 | Aftermarket: 0 | Both: 0 | Prize Only: 0"/>
+                                <TextBlock x:Name="SummaryMissingCarsText" Foreground="#B91C1C" Margin="0,0,0,8" Text="Not installed in AC: 0"/>
+                                <TextBlock x:Name="SummaryChampsText" FontSize="13" Margin="0,0,0,4" Text="Championships: 0"/>
+                                <TextBlock x:Name="SummaryRacesText" Foreground="#555" Text="Total races: 0"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <TextBlock Grid.Row="1" Text="Validation Issues" FontSize="14" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                        <ListBox x:Name="ValidationList" Grid.Row="2" FontFamily="Consolas" FontSize="12"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Cars (cars.json) -->
+            <TabItem Header="Cars (cars.json)">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" MinWidth="420"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="1*" MinWidth="400"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Installed AC Cars Photo Browser -->
+                    <GroupBox Grid.Column="0" Header="Installed AC Cars (check to include in career)" Padding="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                <Label DockPanel.Dock="Left" Content="Search:" VerticalAlignment="Center"/>
+                                <TextBox x:Name="AcCarSearchBox" VerticalContentAlignment="Center" TextChanged="AcCarFilter_Changed"/>
+                            </DockPanel>
+
+                            <WrapPanel Grid.Row="1" Margin="0,0,0,6">
+                                <Label Content="Country:" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="AcCarCountryFilter" Width="120" Margin="2,0,8,0" SelectionChanged="AcCarFilter_Changed"/>
+                                <Label Content="Class:" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="AcCarClassFilter" Width="100" Margin="2,0,8,0" SelectionChanged="AcCarFilter_Changed"/>
+                                <Label Content="Show:" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="AcCarIncludedFilter" Width="105" Margin="2,0,0,0" SelectionChanged="AcCarFilter_Changed">
+                                    <ComboBoxItem Content="All"/>
+                                    <ComboBoxItem Content="In Career"/>
+                                    <ComboBoxItem Content="Not Included"/>
+                                </ComboBox>
+                            </WrapPanel>
+
+                            <ListBox x:Name="AcCarGallery" Grid.Row="2"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     VirtualizingPanel.IsVirtualizing="True"
+                                     VirtualizingPanel.VirtualizationMode="Recycling">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel IsItemsHost="True"/>
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="210" Margin="4" Padding="6" CornerRadius="4"
+                                                BorderThickness="1" BorderBrush="{Binding CardBorderBrush}"
+                                                Background="{Binding CardBackgroundBrush}">
+                                            <StackPanel>
+                                                <Border Height="110" Background="#EAEAEA" CornerRadius="3" ClipToBounds="True">
+                                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                </Border>
+                                                <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsIncluded, Mode=TwoWay}"
+                                                          FontWeight="SemiBold" Margin="0,6,0,2"
+                                                          Click="AcCarIncludeCheck_Click" Tag="{Binding}"/>
+                                                <TextBlock Text="{Binding MetaLine}" FontSize="11" Foreground="#555" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding SpecsLine}" FontSize="11" Foreground="#666" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding CarId}" FontSize="10" Foreground="Gray" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <DockPanel Grid.Row="3" Margin="0,6,0,0">
+                                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                    <Button Content="Add All Filtered" Margin="0,0,6,0" Click="AddAllFilteredCars_Click"/>
+                                    <Button Content="Remove Filtered" Click="RemoveAllFilteredCars_Click"/>
+                                </StackPanel>
+                                <TextBlock x:Name="AcGalleryCountText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#555" Text="0 cars shown"/>
+                            </DockPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                    <!-- Right: Career Car List & Details Editor -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" MinHeight="180"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <GroupBox Grid.Row="0" Header="Cars in career (cars.json)" Padding="6">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                    <ComboBox x:Name="CareerCarAvailFilter" DockPanel.Dock="Right" Width="145" Margin="6,0,0,0"
+                                              SelectionChanged="CareerCarFilter_Changed">
+                                        <ComboBoxItem Content="All"/>
+                                        <ComboBoxItem Content="NewOnly"/>
+                                        <ComboBoxItem Content="AftermarketOnly"/>
+                                        <ComboBoxItem Content="NewAndAftermarket"/>
+                                        <ComboBoxItem Content="PrizeOnly"/>
+                                        <ComboBoxItem Content="Not Installed"/>
+                                    </ComboBox>
+                                    <Label DockPanel.Dock="Left" Content="Filter:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CareerCarSearchBox" VerticalContentAlignment="Center" TextChanged="CareerCarFilter_Changed"/>
+                                </DockPanel>
+
+                                <DataGrid x:Name="CareerCarsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                                          SelectionMode="Single" CanUserAddRows="False" HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal" SelectionChanged="CareerCarsGrid_SelectionChanged">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="AC" Binding="{Binding InstalledStatus}" Width="62"/>
+                                        <DataGridTemplateColumn Header="Photo" Width="68">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Image Source="{Binding Thumbnail}" Height="34" Width="60" Stretch="UniformToFill"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="Car" Binding="{Binding DisplayName}" Width="1.5*"/>
+                                        <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="80"/>
+                                        <DataGridTextColumn Header="New Cr" Binding="{Binding NewPriceDisplay}" Width="78"/>
+                                        <DataGridTextColumn Header="Used Cr" Binding="{Binding UsedPriceDisplay}" Width="78"/>
+                                        <DataGridTextColumn Header="Availability" Binding="{Binding Availability}" Width="125"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- Selected Career Car Editor -->
+                        <GroupBox Grid.Row="1" Header="Edit selected career car" Padding="8" Margin="0,6,0,0">
+                            <Grid x:Name="CarEditPanel" IsEnabled="False">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Height="88" Background="#EAEAEA" CornerRadius="4" ClipToBounds="True">
+                                        <Image x:Name="SelectedCarPhoto" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="SelectedCarTitle" FontWeight="SemiBold" FontSize="14" Text="Select a car"/>
+                                        <TextBlock x:Name="SelectedCarIdText" Foreground="Gray" FontSize="11" Margin="0,2,0,4"/>
+                                        <TextBlock x:Name="SelectedCarInstalledText" FontSize="12"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="1" Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Label Grid.Row="0" Grid.Column="0" Content="New Price (Cr):" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarPriceBox" Grid.Row="0" Grid.Column="1" Margin="3" TextChanged="CarEditField_Changed"/>
+                                    <Label Grid.Row="0" Grid.Column="2" Content="Aftermarket (opt):" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarAftermarketPriceBox" Grid.Row="0" Grid.Column="3" Margin="3"
+                                             ToolTip="Leave blank to use 70% of New Price" TextChanged="CarEditField_Changed"/>
+
+                                    <Label Grid.Row="1" Grid.Column="0" Content="Availability:" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="CarAvailabilityCombo" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="3"
+                                              SelectionChanged="CarEditField_Changed"/>
+
+                                    <Label Grid.Row="2" Grid.Column="0" Content="Display Name:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarDisplayNameBox" Grid.Row="2" Grid.Column="1" Margin="3" TextChanged="CarEditField_Changed"/>
+                                    <Label Grid.Row="2" Grid.Column="2" Content="Brand:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarBrandBox" Grid.Row="2" Grid.Column="3" Margin="3" TextChanged="CarEditField_Changed"/>
+
+                                    <Label Grid.Row="3" Grid.Column="0" Content="Country:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarCountryBox" Grid.Row="3" Grid.Column="1" Margin="3" TextChanged="CarEditField_Changed"/>
+                                    <Label Grid.Row="3" Grid.Column="2" Content="Class:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarClassBox" Grid.Row="3" Grid.Column="3" Margin="3" TextChanged="CarEditField_Changed"/>
+
+                                    <Label Grid.Row="4" Grid.Column="0" Content="BHP / Weight:" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                                        <TextBox x:Name="CarBhpBox" Width="62" TextChanged="CarEditField_Changed" ToolTip="BHP"/>
+                                        <TextBlock Text=" / " VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CarWeightBox" Width="62" TextChanged="CarEditField_Changed" ToolTip="Weight kg"/>
+                                    </StackPanel>
+                                    <Label Grid.Row="4" Grid.Column="2" Content="Year / Drive:" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Row="4" Grid.Column="3" Orientation="Horizontal" Margin="3">
+                                        <TextBox x:Name="CarYearBox" Width="56" TextChanged="CarEditField_Changed" ToolTip="Year"/>
+                                        <TextBlock Text=" / " VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CarDrivetrainBox" Width="60" TextChanged="CarEditField_Changed" ToolTip="FWD/RWD/AWD"/>
+                                    </StackPanel>
+
+                                    <Label Grid.Row="5" Grid.Column="0" Content="Tags:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarTagsBox" Grid.Row="5" Grid.Column="1" Margin="3" ToolTip="Comma-separated" TextChanged="CarEditField_Changed"/>
+                                    <Label Grid.Row="5" Grid.Column="2" Content="Notes:" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="CarNotesBox" Grid.Row="5" Grid.Column="3" Margin="3" TextChanged="CarEditField_Changed"/>
+                                </Grid>
+
+                                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                        <Button Content="Auto-Price" Margin="0,0,6,0" Click="AutoPriceCarButton_Click"/>
+                                        <Button Content="Sync from AC" Margin="0,0,6,0" Click="SyncCarFromAcButton_Click"/>
+                                        <Button Content="Remove Car" Click="RemoveSelectedCareerCar_Click"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="EffectiveAftermarketText" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                               Foreground="#1B6E2D" FontWeight="SemiBold" Text=""/>
+                                </DockPanel>
+                            </Grid>
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 3: Championships -->
+            <TabItem Header="Championships (championships/*.json)">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Championship list -->
+                    <GroupBox Grid.Column="0" Header="Championships" Padding="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <ListBox x:Name="ChampionshipList" Grid.Row="0" SelectionChanged="ChampionshipList_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="2">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#666"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <WrapPanel Grid.Row="1" Margin="0,6,0,0">
+                                <Button Content="Add" Width="54" Margin="0,0,4,4" Click="AddChampionship_Click"/>
+                                <Button Content="Dup" Width="48" Margin="0,0,4,4" Click="DuplicateChampionship_Click"/>
+                                <Button Content="Delete" Width="58" Margin="0,0,4,4" Click="DeleteChampionship_Click"/>
+                                <Button Content="Up" Width="42" Margin="0,0,4,4" Click="MoveChampUp_Click"/>
+                                <Button Content="Down" Width="50" Margin="0,0,0,4" Click="MoveChampDown_Click"/>
+                            </WrapPanel>
+                            <TextBlock x:Name="ChampFilePathText" Grid.Row="2" FontSize="10" Foreground="Gray" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        </Grid>
+                    </GroupBox>
+
+                    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                    <!-- Right: Championship editor -->
+                    <TabControl x:Name="ChampSubTabs" Grid.Column="2" IsEnabled="False">
+                        <!-- Details & Entry Conditions -->
+                        <TabItem Header="Details &amp; Entry Conditions">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="12">
+                                    <TextBlock Text="Championship Info" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Label Grid.Row="0" Grid.Column="0" Content="ID (slug):" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampIdBox" Grid.Row="0" Grid.Column="1" Margin="3" TextChanged="ChampField_Changed"/>
+                                        <Label Grid.Row="0" Grid.Column="2" Content="Category:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampCategoryBox" Grid.Row="0" Grid.Column="3" Margin="3" TextChanged="ChampField_Changed"/>
+
+                                        <Label Grid.Row="1" Grid.Column="0" Content="Name:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampNameBox" Grid.Row="1" Grid.Column="1" Margin="3" TextChanged="ChampField_Changed"/>
+                                        <Label Grid.Row="1" Grid.Column="2" Content="Difficulty (1-5):" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampDifficultyBox" Grid.Row="1" Grid.Column="3" Margin="3" TextChanged="ChampField_Changed"/>
+
+                                        <Label Grid.Row="2" Grid.Column="0" Content="Description:" VerticalAlignment="Top" Margin="0,6,0,0"/>
+                                        <TextBox x:Name="ChampDescriptionBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="3"
+                                                 Height="62" TextWrapping="Wrap" AcceptsReturn="True" TextChanged="ChampField_Changed"/>
+                                    </Grid>
+
+                                    <Separator Margin="0,12"/>
+
+                                    <TextBlock Text="Entry Conditions (empty = no restriction)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="145"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Label Grid.Row="0" Grid.Column="0" Content="Allowed Countries:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondCountriesBox" Grid.Row="0" Grid.Column="1" Margin="3"
+                                                 ToolTip="Comma-separated, e.g. Great Britain, UK" TextChanged="ChampCondition_Changed"/>
+                                        <ComboBox x:Name="CondCountryQuickPick" Grid.Row="0" Grid.Column="2" Width="135" Margin="3"
+                                                  SelectionChanged="CondCountryQuickPick_SelectionChanged"/>
+
+                                        <Label Grid.Row="1" Grid.Column="0" Content="Allowed Brands:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondBrandsBox" Grid.Row="1" Grid.Column="1" Margin="3"
+                                                 ToolTip="Comma-separated" TextChanged="ChampCondition_Changed"/>
+                                        <ComboBox x:Name="CondBrandQuickPick" Grid.Row="1" Grid.Column="2" Width="135" Margin="3"
+                                                  SelectionChanged="CondBrandQuickPick_SelectionChanged"/>
+
+                                        <Label Grid.Row="2" Grid.Column="0" Content="Allowed Classes:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondClassesBox" Grid.Row="2" Grid.Column="1" Margin="3"
+                                                 ToolTip="Comma-separated, e.g. street, gt, race" TextChanged="ChampCondition_Changed"/>
+                                        <ComboBox x:Name="CondClassQuickPick" Grid.Row="2" Grid.Column="2" Width="135" Margin="3"
+                                                  SelectionChanged="CondClassQuickPick_SelectionChanged"/>
+
+                                        <Label Grid.Row="3" Grid.Column="0" Content="Allowed Drivetrains:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondDrivetrainsBox" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="3"
+                                                 ToolTip="Comma-separated: FWD, RWD, AWD" TextChanged="ChampCondition_Changed"/>
+
+                                        <Label Grid.Row="4" Grid.Column="0" Content="Required Tags:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondTagsBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="3"
+                                                 ToolTip="Comma-separated (matches if car has any tag)" TextChanged="ChampCondition_Changed"/>
+
+                                        <Label Grid.Row="5" Grid.Column="0" Content="Allowed Car IDs:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondAllowedCarsBox" Grid.Row="5" Grid.Column="1" Margin="3"
+                                                 ToolTip="Optional whitelist (comma-separated car IDs)" TextChanged="ChampCondition_Changed"/>
+                                        <Button Grid.Row="5" Grid.Column="2" Content="Pick..." Margin="3" Click="PickAllowedCars_Click"/>
+
+                                        <Label Grid.Row="6" Grid.Column="0" Content="Excluded Car IDs:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="CondExcludedCarsBox" Grid.Row="6" Grid.Column="1" Margin="3"
+                                                 ToolTip="Optional blacklist (comma-separated car IDs)" TextChanged="ChampCondition_Changed"/>
+                                        <Button Grid.Row="6" Grid.Column="2" Content="Pick..." Margin="3" Click="PickExcludedCars_Click"/>
+
+                                        <Label Grid.Row="7" Grid.Column="0" Content="BHP Range (min / max):" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                                            <TextBox x:Name="CondMinBhpBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                            <TextBlock Text="  to  " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="CondMaxBhpBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                        </StackPanel>
+
+                                        <Label Grid.Row="8" Grid.Column="0" Content="Weight kg (min / max):" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                                            <TextBox x:Name="CondMinWeightBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                            <TextBlock Text="  to  " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="CondMaxWeightBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                        </StackPanel>
+
+                                        <Label Grid.Row="9" Grid.Column="0" Content="Year (min / max):" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Row="9" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                                            <TextBox x:Name="CondMinYearBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                            <TextBlock Text="  to  " VerticalAlignment="Center"/>
+                                            <TextBox x:Name="CondMaxYearBox" Width="90" TextChanged="ChampCondition_Changed"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock x:Name="EligibleCountText" FontWeight="SemiBold" Text="Eligible career cars: 0 / 0"/>
+                                            <TextBlock x:Name="EligiblePreviewText" Foreground="#555" TextWrapping="Wrap" Margin="0,4,0,0" FontSize="12"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- Rewards & Prize Car -->
+                        <TabItem Header="Rewards &amp; Prize Car">
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <GroupBox Grid.Row="0" Header="Championship Standing Bonus Credits" Padding="8">
+                                    <WrapPanel>
+                                        <Label Content="1st Place:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampBonus1Box" Width="100" Margin="4,0,16,0" TextChanged="ChampRewardField_Changed"/>
+                                        <Label Content="2nd Place:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampBonus2Box" Width="100" Margin="4,0,16,0" TextChanged="ChampRewardField_Changed"/>
+                                        <Label Content="3rd Place:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ChampBonus3Box" Width="100" Margin="4,0,0,0" TextChanged="ChampRewardField_Changed"/>
+                                    </WrapPanel>
+                                </GroupBox>
+
+                                <GroupBox Grid.Row="1" Header="Prize Car Settings" Padding="8" Margin="0,10,0,0">
+                                    <WrapPanel VerticalAlignment="Center">
+                                        <Label Content="Mode:" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="PrizeCarModeCombo" Width="130" Margin="4,0,16,0" SelectionChanged="ChampRewardField_Changed"/>
+                                        <Label Content="Min Standing:" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="PrizeCarMinPosBox" Width="55" Margin="4,0,16,0" TextChanged="ChampRewardField_Changed"/>
+                                        <CheckBox x:Name="PrizeCarAllowDupCheck" Content="Allow duplicate when picking random"
+                                                  VerticalAlignment="Center" Checked="ChampRewardField_Changed" Unchecked="ChampRewardField_Changed"/>
+                                    </WrapPanel>
+                                </GroupBox>
+
+                                <GroupBox Grid.Row="2" Header="Prize Car Pool (single uses first car; random picks one)" Padding="8" Margin="0,10,0,0">
+                                    <ListBox x:Name="PrizeCarList">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="4">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="110"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Grid.Column="0" Height="62" Background="#EAEAEA" CornerRadius="3" ClipToBounds="True">
+                                                        <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#555"/>
+                                                        <TextBlock Text="{Binding CarId}" FontSize="10" Foreground="Gray"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </GroupBox>
+
+                                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button Content="Add Prize Car(s)..." Margin="0,0,8,0" Click="AddPrizeCar_Click"/>
+                                    <Button Content="Remove Selected" Click="RemovePrizeCar_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Races -->
+                        <TabItem Header="Races">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Race list -->
+                                <GroupBox Grid.Column="0" Header="Race Sequence" Padding="6">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <ListBox x:Name="RaceList" Grid.Row="0" SelectionChanged="RaceList_SelectionChanged">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="2">
+                                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#666" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+
+                                        <WrapPanel Grid.Row="1" Margin="0,6,0,0">
+                                            <Button Content="Add" Width="48" Margin="0,0,4,4" Click="AddRace_Click"/>
+                                            <Button Content="Dup" Width="44" Margin="0,0,4,4" Click="DuplicateRace_Click"/>
+                                            <Button Content="Del" Width="44" Margin="0,0,4,4" Click="DeleteRace_Click"/>
+                                            <Button Content="Up" Width="38" Margin="0,0,4,4" Click="MoveRaceUp_Click"/>
+                                            <Button Content="Down" Width="48" Margin="0,0,0,4" Click="MoveRaceDown_Click"/>
+                                        </WrapPanel>
+                                    </Grid>
+                                </GroupBox>
+
+                                <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+                                <!-- Race details editor -->
+                                <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel x:Name="RaceEditPanel" Margin="6" IsEnabled="False">
+                                        <!-- Circuit & Layout with Preview Photo -->
+                                        <GroupBox Header="Circuit &amp; Layout" Padding="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="180"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" Height="106" Background="#EAEAEA" CornerRadius="4" ClipToBounds="True">
+                                                    <Image x:Name="RaceTrackPhoto" Stretch="UniformToFill"/>
+                                                </Border>
+                                                <Grid Grid.Column="1" Margin="10,0,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="95"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="85"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+
+                                                    <Label Grid.Row="0" Grid.Column="0" Content="Race ID:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="RaceIdBox" Grid.Row="0" Grid.Column="1" Margin="3" TextChanged="RaceField_Changed"/>
+                                                    <Label Grid.Row="0" Grid.Column="2" Content="Name:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="RaceNameBox" Grid.Row="0" Grid.Column="3" Margin="3" TextChanged="RaceField_Changed"/>
+
+                                                    <Label Grid.Row="1" Grid.Column="0" Content="Track:" VerticalAlignment="Center"/>
+                                                    <ComboBox x:Name="RaceTrackCombo" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="3"
+                                                              DisplayMemberPath="Label" SelectionChanged="RaceTrackCombo_SelectionChanged"/>
+
+                                                    <TextBlock x:Name="RaceTrackMetaText" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4"
+                                                               Margin="4,4,0,0" Foreground="#555" FontSize="11"/>
+                                                </Grid>
+                                            </Grid>
+                                        </GroupBox>
+
+                                        <!-- Race Settings -->
+                                        <GroupBox Header="Session &amp; Grid" Padding="8" Margin="0,8,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <Label Grid.Row="0" Grid.Column="0" Content="Laps:" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceLapsBox" Grid.Row="0" Grid.Column="1" Margin="3" TextChanged="RaceField_Changed"/>
+                                                <Label Grid.Row="0" Grid.Column="2" Content="AI Cars (0-19):" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceAiCountBox" Grid.Row="0" Grid.Column="3" Margin="3" TextChanged="RaceField_Changed"/>
+                                                <Label Grid.Row="0" Grid.Column="4" Content="AI Level (50-100):" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceAiLevelBox" Grid.Row="0" Grid.Column="5" Margin="3" TextChanged="RaceField_Changed"/>
+
+                                                <Label Grid.Row="1" Grid.Column="0" Content="Start Pos:" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="3">
+                                                    <TextBox x:Name="RaceStartPosBox" Width="55" TextChanged="RaceField_Changed"/>
+                                                    <Button Content="P1" Margin="6,0,0,0" Padding="8,2" Click="SetStartPole_Click"/>
+                                                    <Button Content="Mid" Margin="4,0,0,0" Padding="8,2" Click="SetStartMid_Click"/>
+                                                    <Button Content="Back" Margin="4,0,0,0" Padding="8,2" Click="SetStartBack_Click"/>
+                                                </StackPanel>
+                                                <Label Grid.Row="1" Grid.Column="4" Content="Aggression:" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceAiAggressionBox" Grid.Row="1" Grid.Column="5" Margin="3" TextChanged="RaceField_Changed"/>
+                                            </Grid>
+                                        </GroupBox>
+
+                                        <!-- Weather & Environment -->
+                                        <GroupBox Header="Time of Day, Weather &amp; Conditions" Padding="8" Margin="0,8,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+
+                                                <Label Grid.Row="0" Grid.Column="0" Content="Weather:" VerticalAlignment="Center"/>
+                                                <ComboBox x:Name="RaceWeatherCombo" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="3"
+                                                          IsEditable="True" SelectionChanged="RaceWeatherCombo_Changed" LostFocus="RaceWeatherCombo_Changed"/>
+                                                <Label Grid.Row="0" Grid.Column="4" Content="Time (HH:mm):" VerticalAlignment="Center"/>
+                                                <ComboBox x:Name="RaceTimeCombo" Grid.Row="0" Grid.Column="5" Margin="3" IsEditable="True"
+                                                          SelectionChanged="RaceTimeCombo_Changed" LostFocus="RaceTimeCombo_Changed"/>
+
+                                                <Label Grid.Row="1" Grid.Column="0" Content="Sun Angle (opt):" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceSunAngleBox" Grid.Row="1" Grid.Column="1" Margin="3" ToolTip="-80 to 80 (blank = auto from Time)" TextChanged="RaceField_Changed"/>
+                                                <Label Grid.Row="1" Grid.Column="2" Content="Time Mult:" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceTimeMultBox" Grid.Row="1" Grid.Column="3" Margin="3" TextChanged="RaceField_Changed"/>
+                                                <Label Grid.Row="1" Grid.Column="4" Content="Track Grip %:" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceGripBox" Grid.Row="1" Grid.Column="5" Margin="3" TextChanged="RaceField_Changed"/>
+
+                                                <Label Grid.Row="2" Grid.Column="0" Content="Ambient / Road °C:" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                                                    <TextBox x:Name="RaceAmbientBox" Width="45" TextChanged="RaceField_Changed"/>
+                                                    <TextBlock Text=" / " VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="RaceRoadTempBox" Width="45" TextChanged="RaceField_Changed"/>
+                                                </StackPanel>
+                                                <Label Grid.Row="2" Grid.Column="2" Content="Wind Min/Max:" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Row="2" Grid.Column="3" Orientation="Horizontal" Margin="3">
+                                                    <TextBox x:Name="RaceWindMinBox" Width="42" TextChanged="RaceField_Changed"/>
+                                                    <TextBlock Text=" - " VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="RaceWindMaxBox" Width="42" TextChanged="RaceField_Changed"/>
+                                                </StackPanel>
+                                                <Label Grid.Row="2" Grid.Column="4" Content="Wind Dir °:" VerticalAlignment="Center"/>
+                                                <TextBox x:Name="RaceWindDirBox" Grid.Row="2" Grid.Column="5" Margin="3" TextChanged="RaceField_Changed"/>
+                                            </Grid>
+                                        </GroupBox>
+
+                                        <!-- Race Payouts -->
+                                        <GroupBox Header="Race Prize Money (Credits)" Padding="8" Margin="0,8,0,0">
+                                            <StackPanel>
+                                                <WrapPanel>
+                                                    <Label Content="1st:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="Pay1Box" Width="76" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="2nd:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="Pay2Box" Width="76" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="3rd:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="Pay3Box" Width="76" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="4th:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="Pay4Box" Width="76" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="5th:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="Pay5Box" Width="76" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="Other:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="PayOtherBox" Width="70" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                    <Label Content="Fastest Lap:" VerticalAlignment="Center"/>
+                                                    <TextBox x:Name="PayFlBox" Width="70" Margin="2,0,10,4" TextChanged="RaceField_Changed"/>
+                                                </WrapPanel>
+                                                <Button Content="Auto-Calculate Payouts from Laps / AI" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                        Click="AutoCalcRacePayouts_Click"/>
+                                            </StackPanel>
+                                        </GroupBox>
+
+                                        <!-- Potential Opponents -->
+                                        <GroupBox Header="Potential AI Opponents (empty = same car as player)" Padding="8" Margin="0,8,0,0">
+                                            <StackPanel>
+                                                <ListBox x:Name="OpponentCarList" Height="150">
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="2">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="80"/>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <Border Grid.Column="0" Height="44" Background="#EAEAEA" CornerRadius="3" ClipToBounds="True">
+                                                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                                                                </Border>
+                                                                <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                                                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#666"/>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                                    <Button Content="Add Opponent(s)..." Margin="0,0,6,0" Click="AddOpponentCars_Click"/>
+                                                    <Button Content="Add Eligible Career Cars" Margin="0,0,6,0" Click="AddEligibleOpponents_Click"/>
+                                                    <Button Content="Remove Selected" Margin="0,0,6,0" Click="RemoveOpponentCar_Click"/>
+                                                    <Button Content="Clear" Click="ClearOpponents_Click"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </GroupBox>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Status bar -->
+        <StatusBar Grid.Row="3" Margin="0,6,0,0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Open or create a career folder to begin editing."/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

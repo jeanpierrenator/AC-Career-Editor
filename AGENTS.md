@@ -41,6 +41,12 @@ src/AcCareerLauncher/
 
 `MainWindow.xaml.cs` is the only UI code-behind; it wires services to controls. Keep new features behind service classes, not in the code-behind.
 
+## Career Core & Editor (new projects)
+
+- **`src/AcCareerCore/`** (`net8.0`, no dependencies) — shared models and services: `CareerPackageService` (creates/loads/saves/validates a career pack folder), `AcCatalogService` (parses installed `ui_car.json`/`ui_track.json`, estimates prices, resolves preview images), plus `RaceEligibilityService`, `RewardCalculator`, `TimeOfDayHelper`. A career pack is a plain folder: `career.json` (manifest), `cars.json` (car list with price/availability), `championships/*.json` (one file per championship), `save.json` (player progress). All JSON is camelCase, indented, comment- and trailing-comma-tolerant — designed to be hand-editable by humans or AI agents.
+- **`src/AcCareerEditor/`** (`net8.0-windows`, WPF, references AcCareerCore) — GUI editor for career packs: car gallery with filters, price/availability editing, championship & race editors (track, weather, time of day, laps, AI, payouts), validation. Run with `dotnet run --project src/AcCareerEditor`.
+- **`src/AcCareerLauncher/` remains the standalone single-race prototype** with its own duplicated services; it does not reference AcCareerCore yet. Launcher integration (consuming career packs, championship race engine) is future work.
+
 ## Domain knowledge (Assetto Corsa / Content Manager)
 
 - **race.ini location**: `Documents/Assetto Corsa/cfg/race.ini` (NOT the AC install folder). Written fresh on every launch.

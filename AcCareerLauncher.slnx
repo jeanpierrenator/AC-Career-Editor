@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AcCareerCore/AcCareerCore.csproj" />
+    <Project Path="src/AcCareerEditor/AcCareerEditor.csproj" />
     <Project Path="src/AcCareerLauncher/AcCareerLauncher.csproj" />
   </Folder>
 </Solution>
