@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "historic_racing_car_cup",
+  "name": "Historic Racing Car Cup",
+  "description": "The infamous GT5 showdown for pre-1980 race cars: 330 P4, Ford GT40, XJ13, 917K, Chaparral 2J, and Toyota 7.",
+  "category": "Expert",
+  "difficulty": 4,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "race"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": 1979
+  },
+  "prizeMoney": {
+    "first": 180000,
+    "second": 110000,
+    "third": 65000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "jaguar_xj13"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "hist_1",
+      "name": "Race 1: Deep Forest Raceway",
+      "trackId": "deepforest_raceway",
+      "trackConfigId": "normal",
+      "laps": 5,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 90,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ks_ford_gt40",
+        "ks_ferrari_330_p4",
+        "jaguar_xj13",
+        "ks_porsche_917_k"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 55000,
+        "second": 33000,
+        "third": 22000,
+        "fourth": 13750,
+        "fifth": 8250,
+        "other": 4400,
+        "fastestLapBonus": 8250
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "hist_2",
+      "name": "Race 2: C\u00F4te d\u0027Azur (Monaco)",
+      "trackId": "RealMonaco",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 91,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "chaparral_2j",
+        "Toyota_7_Race_Car",
+        "ks_ferrari_330_p4",
+        "jaguar_xj13"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 60000,
+        "second": 36000,
+        "third": 24000,
+        "fourth": 15000,
+        "fifth": 9000,
+        "other": 4800,
+        "fastestLapBonus": 9000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "hist_3",
+      "name": "Race 3: Circuit de la Sarthe (Le Mans)",
+      "trackId": "sx_lemans",
+      "trackConfigId": "chicane",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 92,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "ks_porsche_917_k",
+        "ks_porsche_935_78_moby_dick",
+        "ks_ford_gt40",
+        "chaparral_2j",
+        "Toyota_7_Race_Car"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "18:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 75000,
+        "second": 45000,
+        "third": 30000,
+        "fourth": 18750,
+        "fifth": 11250,
+        "other": 6000,
+        "fastestLapBonus": 11250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

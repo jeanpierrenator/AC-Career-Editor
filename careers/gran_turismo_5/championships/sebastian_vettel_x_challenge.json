@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "sebastian_vettel_x_challenge",
+  "name": "Sebastian Vettel X Challenge",
+  "description": "The ultimate Gran Turismo 5 Special Event! Pilot the Red Bull X2010 at Monza, N\u00FCrburgring GP, and Suzuka.",
+  "category": "Special Events",
+  "difficulty": 5,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [
+      "urd_redbull_x2010",
+      "urd_redbull_x2010_s1"
+    ],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 1000000,
+    "second": 600000,
+    "third": 350000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "urd_redbull_x2010_s1"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "x2010_1",
+      "name": "Round 1: Monza",
+      "trackId": "monza",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 96,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "urd_redbull_x2010"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 250000,
+        "second": 150000,
+        "third": 100000,
+        "fourth": 62500,
+        "fifth": 37500,
+        "other": 20000,
+        "fastestLapBonus": 37500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "x2010_2",
+      "name": "Round 2: N\u00FCrburgring GP",
+      "trackId": "ks_nurburgring",
+      "trackConfigId": "layout_gp_a",
+      "laps": 5,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 97,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "urd_redbull_x2010"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 300000,
+        "second": 180000,
+        "third": 120000,
+        "fourth": 75000,
+        "fifth": 45000,
+        "other": 24000,
+        "fastestLapBonus": 45000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "x2010_3",
+      "name": "Round 3: Suzuka GP",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukagp",
+      "laps": 5,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 98,
+      "aiAggression": 65,
+      "opponentCarIds": [
+        "urd_redbull_x2010",
+        "urd_redbull_x2010_s1"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 400000,
+        "second": 240000,
+        "third": 160000,
+        "fourth": 100000,
+        "fifth": 60000,
+        "other": 32000,
+        "fastestLapBonus": 60000
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "nascar_series",
+  "name": "NASCAR Series",
+  "description": "Drafting and pack racing in the GT5 NASCAR Special Event.",
+  "category": "Special Events",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "nascar"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 120000,
+    "second": 72000,
+    "third": 45000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "dodge_daytona_nascar"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "nascar_1",
+      "name": "Race 1: Daytona Oval",
+      "trackId": "daytona_2017",
+      "trackConfigId": "oval",
+      "laps": 10,
+      "startingPosition": 16,
+      "aiCount": 15,
+      "aiLevel": 87,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "an_nextgen_chevy",
+        "an_nextgen_ford",
+        "an_nextgen_toyota"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 40000,
+        "second": 24000,
+        "third": 16000,
+        "fourth": 10000,
+        "fifth": 6000,
+        "other": 3200,
+        "fastestLapBonus": 6000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "nascar_2",
+      "name": "Race 2: Indianapolis Oval",
+      "trackId": "indianapolis_2013",
+      "trackConfigId": "indy_500",
+      "laps": 10,
+      "startingPosition": 16,
+      "aiCount": 15,
+      "aiLevel": 89,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "an_nextgen_chevy",
+        "an_nextgen_ford",
+        "an_nextgen_toyota"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 45000,
+        "second": 27000,
+        "third": 18000,
+        "fourth": 11250,
+        "fifth": 6750,
+        "other": 3600,
+        "fastestLapBonus": 6750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "nascar_3",
+      "name": "Race 3: Sonoma NASCAR",
+      "trackId": "rt_sonoma",
+      "trackConfigId": "nascar",
+      "laps": 6,
+      "startingPosition": 16,
+      "aiCount": 15,
+      "aiLevel": 90,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "an_nextgen_chevy",
+        "an_nextgen_ford",
+        "an_nextgen_toyota"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 50000,
+        "second": 30000,
+        "third": 20000,
+        "fourth": 12500,
+        "fifth": 7500,
+        "other": 4000,
+        "fastestLapBonus": 7500
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

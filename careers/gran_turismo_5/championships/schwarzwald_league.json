@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "schwarzwald_league",
+  "name": "Schwarzwald League",
+  "description": "German autobahn and N\u00FCrburgring specialists: BMW M, Porsche, Audi RS/R8, Mercedes-AMG, and RUF.",
+  "category": "Professional",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [
+      "Germany"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 300,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 70000,
+    "second": 42000,
+    "third": 26000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "cky_bmwm3_gtr_gapplebees"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "ger_1",
+      "name": "Race 1: Red Bull Ring GP",
+      "trackId": "ks_red_bull_ring",
+      "trackConfigId": "layout_gp",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "bmw_1m",
+        "pclipse_bmw_e46_m3",
+        "bmw_m3_e92",
+        "ks_porsche_718_cayman_s"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 24000,
+        "second": 14400,
+        "third": 9600,
+        "fourth": 6000,
+        "fifth": 3600,
+        "other": 1900,
+        "fastestLapBonus": 3600
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ger_2",
+      "name": "Race 2: N\u00FCrburgring GP",
+      "trackId": "ks_nurburgring",
+      "trackConfigId": "layout_gp_a",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 87,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_bmw_m4",
+        "m5_2008_bmw",
+        "ks_porsche_cayman_gt4_std",
+        "ks_audi_r8_plus"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 27000,
+        "second": 16200,
+        "third": 10800,
+        "fourth": 6750,
+        "fifth": 4050,
+        "other": 2150,
+        "fastestLapBonus": 4050
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ger_3",
+      "name": "Race 3: N\u00FCrburgring Nordschleife",
+      "trackId": "ks_nordschleife",
+      "trackConfigId": "nordschleife",
+      "laps": 2,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 88,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_porsche_911_gt3_rs",
+        "mercedes_sls",
+        "ks_porsche_991_turbo_s",
+        "ruf_yellowbird"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 35000,
+        "second": 21000,
+        "third": 14000,
+        "fourth": 8750,
+        "fifth": 5250,
+        "other": 2800,
+        "fastestLapBonus": 5250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

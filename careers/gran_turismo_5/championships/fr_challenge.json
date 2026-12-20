@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "fr_challenge",
+  "name": "FR Challenge",
+  "description": "Pure rear-wheel-drive balance for street cars up to 280 bhp.",
+  "category": "Beginner",
+  "difficulty": 1,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [
+      "RWD"
+    ],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": 280,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 16000,
+    "second": 10000,
+    "third": 6000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "j8_honda_s2000_ap1"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "fr_1",
+      "name": "Race 1: Autumn Ring",
+      "trackId": "autumnring",
+      "trackConfigId": "",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 76,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "ks_mazda_miata",
+        "ks_toyota_ae86",
+        "gmp_nissan_rps13_stock",
+        "bmw_z3"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6000,
+        "second": 3600,
+        "third": 2400,
+        "fourth": 1500,
+        "fifth": 900,
+        "other": 500,
+        "fastestLapBonus": 900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "fr_2",
+      "name": "Race 2: Trial Mountain",
+      "trackId": "trial_mountain_alpha",
+      "trackConfigId": "normal",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 78,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "ks_toyota_gt86",
+        "j8_mazda_rx_7_fc_gtx",
+        "valkyrie_speedshop_nissan_silvia_s15",
+        "ks_mazda_mx5_nd"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6500,
+        "second": 3900,
+        "third": 2600,
+        "fourth": 1600,
+        "fifth": 1000,
+        "other": 500,
+        "fastestLapBonus": 1000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "fr_3",
+      "name": "Race 3: Apricot Hill Raceway",
+      "trackId": "db_apricothill",
+      "trackConfigId": "",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 80,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "j8_honda_s2000_ap1",
+        "j8_toyota_mr2_sw20",
+        "ks_mazda_rx7_spirit_r",
+        "bmw_m3_e30"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 7500,
+        "second": 4500,
+        "third": 3000,
+        "fourth": 1900,
+        "fifth": 1100,
+        "other": 600,
+        "fastestLapBonus": 1100
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

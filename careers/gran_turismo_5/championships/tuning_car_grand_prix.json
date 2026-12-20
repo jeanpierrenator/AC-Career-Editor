@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "tuning_car_grand_prix",
+  "name": "Tuning Car Grand Prix",
+  "description": "Modified street machines and tuner specials (200\u002B bhp, street or tuning class).",
+  "category": "Professional",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "tuning",
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 200,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 60000,
+    "second": 36000,
+    "third": 22000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "gtr_nissan_r35_amuse"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "tune_1",
+      "name": "Race 1: Tsukuba Circuit",
+      "trackId": "ddm_gts_tsukuba",
+      "trackConfigId": "full",
+      "laps": 6,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 84,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ks_toyota_ae86_tuned",
+        "drks_nissan_300zx_s1",
+        "p3_mitsubishi_evo8_s2",
+        "bmw_1m_s3"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 20000,
+        "second": 12000,
+        "third": 8000,
+        "fourth": 5000,
+        "fifth": 3000,
+        "other": 1600,
+        "fastestLapBonus": 3000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "tune_2",
+      "name": "Race 2: Grand Valley Speedway",
+      "trackId": "grand_valley",
+      "trackConfigId": "grand_valley",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 86,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ks_mazda_rx7_tuned",
+        "p3_mitsubishi_evo8_s2",
+        "bmw_1m_s3",
+        "cky_bmwm3_gtr_gapplebees"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 24000,
+        "second": 14400,
+        "third": 9600,
+        "fourth": 6000,
+        "fifth": 3600,
+        "other": 1900,
+        "fastestLapBonus": 3600
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "tune_3",
+      "name": "Race 3: Fuji Speedway GP",
+      "trackId": "rt_fuji_speedway",
+      "trackConfigId": "layout_gp",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 87,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "gtr_nissan_r35_amuse",
+        "ks_mazda_rx7_tuned",
+        "cky_bmwm3_gtr_gapplebees",
+        "ks_nissan_gtr"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 28000,
+        "second": 16800,
+        "third": 11200,
+        "fourth": 7000,
+        "fifth": 4200,
+        "other": 2250,
+        "fastestLapBonus": 4200
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "top_gear_test_track_challenge",
+  "name": "Top Gear Test Track Challenge",
+  "description": "Iconic GT5 Special Event on the Top Gear Test Track! Street cars up to 350 bhp.",
+  "category": "Special Events",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": 350,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 35000,
+    "second": 21000,
+    "third": 13000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "lotus_elise_sc"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "tg_1",
+      "name": "Heat 1: Hot Hatch Shootout",
+      "trackId": "topgear",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 80,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "abarth500",
+        "mini_cooper_s_2005",
+        "drks_renault_clio_rs_4",
+        "bsk_peugeot_208_gti_unlock"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 12000,
+        "second": 7200,
+        "third": 4800,
+        "fourth": 3000,
+        "fifth": 1800,
+        "other": 950,
+        "fastestLapBonus": 1800
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "tg_2",
+      "name": "Heat 2: Sports Coupe Clash",
+      "trackId": "topgear",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 84,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "lotus_elise_sc",
+        "ks_toyota_gt86",
+        "j8_honda_s2000_ap1",
+        "bmw_1m"
+      ],
+      "weatherId": "6_mid_clouds",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 15000,
+        "second": 9000,
+        "third": 6000,
+        "fourth": 3750,
+        "fifth": 2250,
+        "other": 1200,
+        "fastestLapBonus": 2250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

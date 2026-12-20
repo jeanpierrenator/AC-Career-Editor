@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "like_the_wind",
+  "name": "Like the Wind",
+  "description": "Pure top-speed madness on ovals and high-speed straights. Bring your fastest prototype.",
+  "category": "Extreme",
+  "difficulty": 5,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "race",
+      "formula"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 550,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 250000,
+    "second": 150000,
+    "third": 90000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "ddm_minolta_toyota_88c-v"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "wind_1",
+      "name": "Race 1: Indianapolis Oval",
+      "trackId": "indianapolis_2013",
+      "trackConfigId": "indy_500",
+      "laps": 8,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 93,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "ddm_minolta_toyota_88c-v",
+        "ks_mercedes_c9",
+        "f302_jaguar_xjr-9_lm",
+        "ks_mazda_787b"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 80000,
+        "second": 48000,
+        "third": 32000,
+        "fourth": 20000,
+        "fifth": 12000,
+        "other": 6400,
+        "fastestLapBonus": 12000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "wind_2",
+      "name": "Race 2: Daytona Oval",
+      "trackId": "daytona_2017",
+      "trackConfigId": "oval",
+      "laps": 8,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 94,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "ddm_minolta_toyota_88c-v",
+        "ks_mercedes_c9",
+        "ks_porsche_919_hybrid_2016",
+        "ks_toyota_ts040"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 90000,
+        "second": 54000,
+        "third": 36000,
+        "fourth": 22500,
+        "fifth": 13500,
+        "other": 7200,
+        "fastestLapBonus": 13500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "wind_3",
+      "name": "Race 3: Le Mans (No Chicane)",
+      "trackId": "sx_lemans",
+      "trackConfigId": "nochicane",
+      "laps": 3,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 95,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "ddm_minolta_toyota_88c-v",
+        "f302_jaguar_xjr-9_lm",
+        "legion_peugeot_905evo",
+        "ks_mazda_787b"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "18:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 110000,
+        "second": 66000,
+        "third": 44000,
+        "fourth": 27500,
+        "fifth": 16500,
+        "other": 8800,
+        "fastestLapBonus": 16500
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

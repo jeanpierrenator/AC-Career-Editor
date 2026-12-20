@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "british_gt_lightweight",
+  "name": "British GT \u0026 Lightweight",
+  "description": "High-powered British sports cars and supercars.",
+  "category": "Professional",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [
+      "Great Britain"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 210,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 65000,
+    "second": 40000,
+    "third": 24000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "pb_tvr_cerbera_speed12"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "brit_1",
+      "name": "Race 1: Oulton Park International",
+      "trackId": "rt_oulton_park",
+      "trackConfigId": "international",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 84,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "lotus_elise_sc",
+        "lotus_exige_240",
+        "tvr_tamora_2002",
+        "lotus_evora_s"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 22000,
+        "second": 13200,
+        "third": 8800,
+        "fourth": 5500,
+        "fifth": 3300,
+        "other": 1750,
+        "fastestLapBonus": 3300
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "brit_2",
+      "name": "Race 2: Donington Park GP",
+      "trackId": "doningtonpark2018",
+      "trackConfigId": "gp",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 86,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "pb_tvr_tuscan_s",
+        "drks_jaguar_f_type",
+        "ks_mclaren_570s",
+        "mclaren_mp412c"
+      ],
+      "weatherId": "6_mid_clouds",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 25000,
+        "second": 15000,
+        "third": 10000,
+        "fourth": 6250,
+        "fifth": 3750,
+        "other": 2000,
+        "fastestLapBonus": 3750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "brit_3",
+      "name": "Race 3: Silverstone GP",
+      "trackId": "ks_silverstone",
+      "trackConfigId": "gp",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 88,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "mclaren_mp412c",
+        "ks_mclaren_570s",
+        "pb_tvr_cerbera_speed12",
+        "drks_jaguar_f_type"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 28000,
+        "second": 16800,
+        "third": 11200,
+        "fourth": 7000,
+        "fifth": 4200,
+        "other": 2250,
+        "fastestLapBonus": 4200
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

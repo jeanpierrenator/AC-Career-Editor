@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "roadster_lightweight_cup",
+  "name": "Roadster \u0026 Lightweight Cup",
+  "description": "Weight is the enemy: street cars weighing 1,150 kg or less.",
+  "category": "Amateur",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": 1150,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 34000,
+    "second": 20000,
+    "third": 12500
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "ktm_xbow_r"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "light_1",
+      "name": "Race 1: Autumn Ring",
+      "trackId": "autumnring",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 81,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "ks_mazda_miata",
+        "ks_mazda_mx5_nd",
+        "lotus_elise_sc",
+        "ks_alfa_romeo_4c"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "10:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 11500,
+        "second": 6900,
+        "third": 4600,
+        "fourth": 2900,
+        "fifth": 1700,
+        "other": 900,
+        "fastestLapBonus": 1700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "light_2",
+      "name": "Race 2: Cadwell Park Full",
+      "trackId": "cadwell_park",
+      "trackConfigId": "fullcircuit",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 83,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "lotus_exige_240",
+        "tvr_tamora_2002",
+        "ks_alfa_romeo_4c",
+        "ktm_xbow_r"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 13000,
+        "second": 7800,
+        "third": 5200,
+        "fourth": 3250,
+        "fifth": 1950,
+        "other": 1050,
+        "fastestLapBonus": 1950
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "light_3",
+      "name": "Race 3: Brands Hatch GP",
+      "trackId": "ks_brands_hatch",
+      "trackConfigId": "gp",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ktm_xbow_r",
+        "lotus_exige_240",
+        "tvr_tamora_2002",
+        "ks_alfa_romeo_4c"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 15000,
+        "second": 9000,
+        "third": 6000,
+        "fourth": 3750,
+        "fifth": 2250,
+        "other": 1200,
+        "fastestLapBonus": 2250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "careerId": "gran_turismo_5",
+  "driverName": "Player",
+  "credits": 1900,
+  "racesCompleted": 0,
+  "wins": 0,
+  "podiums": 0,
+  "totalEarnings": 0,
+  "ownedCars": [
+    {
+      "carId": "j8_mitsubishi_evo_iii_stock",
+      "preferredSkinId": "01_red",
+      "purchasePrice": 23100,
+      "acquiredFrom": "Aftermarket",
+      "purchasedAtUtc": "2026-12-20T12:30:33.3009945Z",
+      "races": 0,
+      "wins": 0,
+      "bestFinish": null
+    }
+  ],
+  "raceHistory": [],
+  "championshipProgress": {}
+}

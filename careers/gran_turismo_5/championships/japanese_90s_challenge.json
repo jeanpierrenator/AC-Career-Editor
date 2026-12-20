@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "japanese_90s_challenge",
+  "name": "Japanese 90s Challenge",
+  "description": "The golden decade of JDM legends (1990\u20132002): Skyline GT-R, Supra, RX-7, NSX, Evo, and WRX.",
+  "category": "Amateur",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [
+      "Japan"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": 1990,
+    "maxYear": 2002
+  },
+  "prizeMoney": {
+    "first": 36000,
+    "second": 22000,
+    "third": 14000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "slang_r33_gtr_400r"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "jp90_1",
+      "name": "Race 1: Tsukuba Circuit",
+      "trackId": "ddm_gts_tsukuba",
+      "trackConfigId": "full",
+      "laps": 5,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 81,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "j8_mitsubishi_evo_iii_stock",
+        "j8_subaru_typer_ver4_97",
+        "j8_toyota_mr2_sw20",
+        "valkyrie_speedshop_nissan_silvia_s15"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 12000,
+        "second": 7200,
+        "third": 4800,
+        "fourth": 3000,
+        "fifth": 1800,
+        "other": 950,
+        "fastestLapBonus": 1800
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "jp90_2",
+      "name": "Race 2: Tokyo R246",
+      "trackId": "ddm_gt6_r246",
+      "trackConfigId": "",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 83,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "j8_nissan_r32_vspec_2",
+        "ks_toyota_supra_mkiv",
+        "drks_nissan_300zx",
+        "j8_mitsubishi_gto_twin_turbo_91"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 14000,
+        "second": 8400,
+        "third": 5600,
+        "fourth": 3500,
+        "fifth": 2100,
+        "other": 1100,
+        "fastestLapBonus": 2100
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "jp90_3",
+      "name": "Race 3: Suzuka GP",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukagp",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ks_nissan_skyline_r34",
+        "j8_honda_nsx_na1_type_r",
+        "ks_mazda_rx7_spirit_r",
+        "j8_mitsubishi_evo_vi_gsr_tme"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 16000,
+        "second": 9600,
+        "third": 6400,
+        "fourth": 4000,
+        "fifth": 2400,
+        "other": 1300,
+        "fastestLapBonus": 2400
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

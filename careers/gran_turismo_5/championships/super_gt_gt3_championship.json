@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "super_gt_gt3_championship",
+  "name": "Super GT \u0026 GT3 Championship",
+  "description": "Full-grid GT500 / GT3 / GTE endurance sprint championship.",
+  "category": "Expert",
+  "difficulty": 4,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [
+      "BEM_Toyota_Castrol_TOMS_SUPRA",
+      "ks_nissan_gtr_gt3",
+      "ks_audi_r8_lms_2016",
+      "bmw_z4_gt3",
+      "ferrari_458_gt2",
+      "ks_ferrari_488_gt3",
+      "ks_porsche_911_gt3_r_2016",
+      "ks_mercedes_amg_gt3",
+      "ks_mclaren_650_gt3",
+      "ks_corvette_c7r"
+    ],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 140000,
+    "second": 85000,
+    "third": 50000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "lmp900_nissan390gt1"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "gt3_1",
+      "name": "Race 1: Suzuka GP",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukagp",
+      "laps": 5,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 89,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "BEM_Toyota_Castrol_TOMS_SUPRA",
+        "ks_nissan_gtr_gt3",
+        "ks_audi_r8_lms_2016",
+        "bmw_z4_gt3",
+        "ks_ferrari_488_gt3"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 42000,
+        "second": 25200,
+        "third": 16800,
+        "fourth": 10500,
+        "fifth": 6300,
+        "other": 3350,
+        "fastestLapBonus": 6300
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "gt3_2",
+      "name": "Race 2: Fuji Speedway GP",
+      "trackId": "rt_fuji_speedway",
+      "trackConfigId": "layout_gp",
+      "laps": 5,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 90,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "BEM_Toyota_Castrol_TOMS_SUPRA",
+        "ks_mercedes_amg_gt3",
+        "ks_porsche_911_gt3_r_2016",
+        "ks_mclaren_650_gt3",
+        "ks_corvette_c7r"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 45000,
+        "second": 27000,
+        "third": 18000,
+        "fourth": 11250,
+        "fifth": 6750,
+        "other": 3600,
+        "fastestLapBonus": 6750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "gt3_3",
+      "name": "Race 3: Bathurst (Mount Panorama)",
+      "trackId": "rt_bathurst",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 91,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "ks_nissan_gtr_gt3",
+        "ks_audi_r8_lms_2016",
+        "ks_mercedes_amg_gt3",
+        "ferrari_458_gt2",
+        "ks_mclaren_650_gt3"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 50000,
+        "second": 30000,
+        "third": 20000,
+        "fourth": 12500,
+        "fifth": 7500,
+        "other": 4000,
+        "fastestLapBonus": 7500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "gt3_4",
+      "name": "Race 4: Spa-Francorchamps",
+      "trackId": "spa",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 92,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "ks_ferrari_488_gt3",
+        "ks_porsche_911_gt3_r_2016",
+        "ks_audi_r8_lms_2016",
+        "ks_corvette_c7r",
+        "BEM_Toyota_Castrol_TOMS_SUPRA"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "17:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 55000,
+        "second": 33000,
+        "third": 22000,
+        "fourth": 13750,
+        "fifth": 8250,
+        "other": 4400,
+        "fastestLapBonus": 8250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

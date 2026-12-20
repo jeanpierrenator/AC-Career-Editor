@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "japanese_classics",
+  "name": "Japanese Classics",
+  "description": "Celebrate golden-era Japanese engineering from 1995 and earlier.",
+  "category": "Beginner",
+  "difficulty": 1,
+  "entryConditions": {
+    "allowedCountries": [
+      "Japan"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": 1995
+  },
+  "prizeMoney": {
+    "first": 18000,
+    "second": 11000,
+    "third": 6500
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "lm_toyota_2000gt"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "jpclass_1",
+      "name": "Race 1: Tsukuba 2005",
+      "trackId": "tsukuba2005",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 75,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "a3dr_honda_s800",
+        "dsk_nissan_240z",
+        "ks_toyota_ae86",
+        "ks_mazda_miata"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "10:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6000,
+        "second": 3600,
+        "third": 2400,
+        "fourth": 1500,
+        "fifth": 900,
+        "other": 500,
+        "fastestLapBonus": 900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "jpclass_2",
+      "name": "Race 2: Suzuka East",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukaeast",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 78,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "j8_mazda_rx_7_fc_gtx",
+        "gmp_nissan_rps13_stock",
+        "j8_honda_civic_eg6",
+        "honda_prelude_88"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 7000,
+        "second": 4200,
+        "third": 2800,
+        "fourth": 1750,
+        "fifth": 1050,
+        "other": 550,
+        "fastestLapBonus": 1050
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "jpclass_3",
+      "name": "Race 3: Tokyo R246",
+      "trackId": "ddm_gt6_r246",
+      "trackConfigId": "",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 80,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "j8_honda_nsx_na1_type_r",
+        "j8_nissan_r32_vspec_2",
+        "ks_toyota_supra_mkiv",
+        "j8_mitsubishi_gto_twin_turbo_91"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 8500,
+        "second": 5100,
+        "third": 3400,
+        "fourth": 2100,
+        "fifth": 1300,
+        "other": 700,
+        "fastestLapBonus": 1300
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

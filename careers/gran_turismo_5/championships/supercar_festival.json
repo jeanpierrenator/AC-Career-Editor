@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "id": "supercar_festival",
+  "name": "Supercar Festival",
+  "description": "Exotic street supercars and hypercars producing 480 bhp or more.",
+  "category": "Professional",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 480,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 95000,
+    "second": 58000,
+    "third": 35000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "bm_nissan_r390street"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "super_1",
+      "name": "Race 1: High Speed \u2014 Monza",
+      "trackId": "monza",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 86,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_nissan_gtr",
+        "mercedes_sls",
+        "ks_audi_r8_plus",
+        "ks_mclaren_570s",
+        "slang_diablo_sv"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "13:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 30000,
+        "second": 18000,
+        "third": 12000,
+        "fourth": 7500,
+        "fifth": 4500,
+        "other": 2400,
+        "fastestLapBonus": 4500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "super_2",
+      "name": "Race 2: Tokyo R246",
+      "trackId": "ddm_gt6_r246",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 88,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_lamborghini_gallardo_sl",
+        "ferrari_458",
+        "mclaren_mp412c",
+        "lam_murcielago_2005",
+        "ks_porsche_991_turbo_s"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 34000,
+        "second": 20400,
+        "third": 13600,
+        "fourth": 8500,
+        "fifth": 5100,
+        "other": 2700,
+        "fastestLapBonus": 5100
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "super_3",
+      "name": "Race 3: Autodrome Lago Maggiore GP",
+      "trackId": "gt_autodromo_lago_maggiore",
+      "trackConfigId": "a",
+      "laps": 4,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 89,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ks_lamborghini_huracan_performante",
+        "ks_lamborghini_aventador_sv",
+        "ks_ferrari_488_gtb",
+        "pagani_huayra",
+        "ks_ruf_rt12r"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 38000,
+        "second": 22800,
+        "third": 15200,
+        "fourth": 9500,
+        "fifth": 5700,
+        "other": 3050,
+        "fastestLapBonus": 5700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "super_4",
+      "name": "Race 4: Spa-Francorchamps",
+      "trackId": "spa",
+      "trackConfigId": "",
+      "laps": 3,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 90,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ferrari_laferrari",
+        "ks_mclaren_p1",
+        "ks_porsche_918_spyder",
+        "pagani_huayra",
+        "ks_lamborghini_aventador_sv"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 42000,
+        "second": 25200,
+        "third": 16800,
+        "fourth": 10500,
+        "fifth": 6300,
+        "other": 3350,
+        "fastestLapBonus": 6300
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

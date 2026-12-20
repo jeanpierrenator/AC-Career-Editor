@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "touring_car_trophy_dtm_gr_a",
+  "name": "Touring Car Trophy (DTM / Gr.A)",
+  "description": "90s Touring Car icons: Alfa 155 TI V6, BMW M3 E30 DTM, Mercedes 190E Evo II, Ford Sierra RS500.",
+  "category": "Expert",
+  "difficulty": 4,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [
+      "ks_alfa_romeo_155_v6",
+      "bmw_m3_e30_dtm",
+      "ks_mercedes_190_evo2",
+      "ford_sierra_cosworth_rs500_dtm_90s",
+      "audi_90_quattro_IMSA_gto_1989"
+    ],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 110000,
+    "second": 65000,
+    "third": 40000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "audi_90_quattro_IMSA_gto_1989"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "dtm_1",
+      "name": "Race 1: Circuit Zolder",
+      "trackId": "rt_zolder",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 88,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ks_alfa_romeo_155_v6",
+        "bmw_m3_e30_dtm",
+        "ks_mercedes_190_evo2",
+        "ford_sierra_cosworth_rs500_dtm_90s"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 35000,
+        "second": 21000,
+        "third": 14000,
+        "fourth": 8750,
+        "fifth": 5250,
+        "other": 2800,
+        "fastestLapBonus": 5250
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "dtm_2",
+      "name": "Race 2: N\u00FCrburgring GP",
+      "trackId": "ks_nurburgring",
+      "trackConfigId": "layout_gp_b",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 89,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ks_alfa_romeo_155_v6",
+        "bmw_m3_e30_dtm",
+        "ks_mercedes_190_evo2",
+        "ford_sierra_cosworth_rs500_dtm_90s"
+      ],
+      "weatherId": "6_mid_clouds",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 38000,
+        "second": 22800,
+        "third": 15200,
+        "fourth": 9500,
+        "fifth": 5700,
+        "other": 3050,
+        "fastestLapBonus": 5700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "dtm_3",
+      "name": "Race 3: Imola",
+      "trackId": "imola",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 90,
+      "aiAggression": 45,
+      "opponentCarIds": [
+        "ks_alfa_romeo_155_v6",
+        "bmw_m3_e30_dtm",
+        "ks_mercedes_190_evo2",
+        "audi_90_quattro_IMSA_gto_1989"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 42000,
+        "second": 25200,
+        "third": 16800,
+        "fourth": 10500,
+        "fifth": 6300,
+        "other": 3350,
+        "fastestLapBonus": 6300
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

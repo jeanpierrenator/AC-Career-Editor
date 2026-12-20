@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "la_festa_cavallino",
+  "name": "La Festa Cavallino",
+  "description": "Ferrari-only festival across Italy\u0027s most iconic circuits.",
+  "category": "Professional",
+  "difficulty": 3,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [
+      "Ferrari"
+    ],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 85000,
+    "second": 50000,
+    "third": 30000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "ferrari_f40"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "ferrari_1",
+      "name": "Race 1: Vallelunga",
+      "trackId": "ks_vallelunga",
+      "trackConfigId": "extended_circuit",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "jw_ferrari_360_modena",
+        "slang_ferrari_f430",
+        "ks_ferrari_288_gto",
+        "ferrari_458"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 26000,
+        "second": 15600,
+        "third": 10400,
+        "fourth": 6500,
+        "fifth": 3900,
+        "other": 2100,
+        "fastestLapBonus": 3900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ferrari_2",
+      "name": "Race 2: Mugello",
+      "trackId": "mugello",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 87,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ferrari_458",
+        "ks_ferrari_488_gtb",
+        "ferrari_f40",
+        "ferrari_f50_1995"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 30000,
+        "second": 18000,
+        "third": 12000,
+        "fourth": 7500,
+        "fifth": 4500,
+        "other": 2400,
+        "fastestLapBonus": 4500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ferrari_3",
+      "name": "Race 3: Monza",
+      "trackId": "monza",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 88,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_ferrari_812_superfast",
+        "ks_ferrari_488_gtb",
+        "ferrari_laferrari",
+        "ferrari_f50_1995"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "17:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 35000,
+        "second": 21000,
+        "third": 14000,
+        "fourth": 8750,
+        "fifth": 5250,
+        "other": 2800,
+        "fastestLapBonus": 5250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

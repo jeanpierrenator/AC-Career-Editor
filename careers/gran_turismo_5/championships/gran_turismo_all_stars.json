@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "gran_turismo_all_stars",
+  "name": "Gran Turismo All Stars",
+  "description": "The ultimate GT1 \u0026 track-hypercar championship across iconic Gran Turismo circuits.",
+  "category": "Expert",
+  "difficulty": 4,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "race"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 480,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 220000,
+    "second": 130000,
+    "third": 80000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "chaparral_2j"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "allstar_1",
+      "name": "Race 1: Trial Mountain",
+      "trackId": "trial_mountain_alpha",
+      "trackConfigId": "normal",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 91,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "ks_mclaren_f1_gtr",
+        "ks_porsche_911_gt1",
+        "legion_mercedes_clk_lm",
+        "lmp900_nissan390gt1"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 65000,
+        "second": 39000,
+        "third": 26000,
+        "fourth": 16250,
+        "fifth": 9750,
+        "other": 5200,
+        "fastestLapBonus": 9750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "allstar_2",
+      "name": "Race 2: Grand Valley Speedway",
+      "trackId": "grand_valley",
+      "trackConfigId": "grand_valley",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 92,
+      "aiAggression": 50,
+      "opponentCarIds": [
+        "legion_toyota_ts020",
+        "ks_maserati_mc12_gt1",
+        "pagani_zonda_r",
+        "ferrari_599xxevo"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 72000,
+        "second": 43200,
+        "third": 28800,
+        "fourth": 18000,
+        "fifth": 10800,
+        "other": 5750,
+        "fastestLapBonus": 10800
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "allstar_3",
+      "name": "Race 3: Tokyo R246",
+      "trackId": "ddm_gt6_r246",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 93,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "legion_toyota_ts020",
+        "lmp900_nissan390gt1",
+        "legion_mercedes_clk_lm",
+        "ks_porsche_911_gt1"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 80000,
+        "second": 48000,
+        "third": 32000,
+        "fourth": 20000,
+        "fifth": 12000,
+        "other": 6400,
+        "fastestLapBonus": 12000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "allstar_4",
+      "name": "Race 4: N\u00FCrburgring Nordschleife",
+      "trackId": "ks_nordschleife",
+      "trackConfigId": "nordschleife",
+      "laps": 2,
+      "startingPosition": 12,
+      "aiCount": 11,
+      "aiLevel": 94,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "pagani_zonda_r",
+        "ferrari_599xxevo",
+        "ks_mclaren_f1_gtr",
+        "legion_toyota_ts020"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "18:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 95000,
+        "second": 57000,
+        "third": 38000,
+        "fourth": 23750,
+        "fifth": 14250,
+        "other": 7600,
+        "fastestLapBonus": 14250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

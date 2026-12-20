@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "european_classic_car_championship",
+  "name": "European Classic Car Championship",
+  "description": "Historic European sports cars built in 1988 or earlier.",
+  "category": "Amateur",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [
+      "Great Britain",
+      "Germany",
+      "France",
+      "Italy"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": 1988
+  },
+  "prizeMoney": {
+    "first": 35000,
+    "second": 21000,
+    "third": 13000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "ks_alfa_33_stradale"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "eclassic_1",
+      "name": "Race 1: Goodwood Circuit",
+      "trackId": "goodwood_circuit",
+      "trackConfigId": "dry",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 80,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "ks_alfa_romeo_gta",
+        "alfa_romeo_montreal_1967",
+        "slang_renault5_turbo",
+        "austin_mini_cooper_s"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 12000,
+        "second": 7200,
+        "third": 4800,
+        "fourth": 3000,
+        "fifth": 1800,
+        "other": 950,
+        "fastestLapBonus": 1800
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "eclassic_2",
+      "name": "Race 2: Monza 1966 Road Course",
+      "trackId": "ks_monza66",
+      "trackConfigId": "road",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 82,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "accr_lancia_stratos_hf_stradale",
+        "actk_lancia_037_str",
+        "ks_audi_sport_quattro",
+        "bmw_m3_e30"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 13500,
+        "second": 8100,
+        "third": 5400,
+        "fourth": 3400,
+        "fifth": 2000,
+        "other": 1100,
+        "fastestLapBonus": 2000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "eclassic_3",
+      "name": "Race 3: C\u00F4te d\u0027Azur (Monaco)",
+      "trackId": "RealMonaco",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 84,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ks_lamborghini_miura_sv",
+        "ks_ferrari_250_gto",
+        "ks_ferrari_288_gto",
+        "ruf_yellowbird"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 15000,
+        "second": 9000,
+        "third": 6000,
+        "fourth": 3750,
+        "fifth": 2250,
+        "other": 1200,
+        "fastestLapBonus": 2250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "clubman_cup",
+  "name": "Clubman Cup",
+  "description": "Step up to mid-powered street sports cars (180\u2013380 bhp) across Gran Turismo\u0027s classic circuits.",
+  "category": "Amateur",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": 180,
+    "maxBhp": 380,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 30000,
+    "second": 18000,
+    "third": 11000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "lotus_exige_240"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "club_1",
+      "name": "Race 1: Apricot Hill Raceway",
+      "trackId": "db_apricothill",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 80,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "ks_toyota_gt86",
+        "j8_honda_s2000_ap1",
+        "valkyrie_speedshop_nissan_silvia_s15",
+        "bmw_m3_e30",
+        "lotus_elise_sc"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "11:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 10000,
+        "second": 6000,
+        "third": 4000,
+        "fourth": 2500,
+        "fifth": 1500,
+        "other": 800,
+        "fastestLapBonus": 1500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "club_2",
+      "name": "Race 2: Trial Mountain",
+      "trackId": "trial_mountain_alpha",
+      "trackConfigId": "normal",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 82,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "pclipse_bmw_e46_m3",
+        "ks_mazda_rx7_spirit_r",
+        "ks_nissan_370z",
+        "ks_porsche_718_cayman_s"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "14:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 11500,
+        "second": 6900,
+        "third": 4600,
+        "fourth": 2900,
+        "fifth": 1700,
+        "other": 900,
+        "fastestLapBonus": 1700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "club_3",
+      "name": "Race 3: Deep Forest Raceway",
+      "trackId": "deepforest_raceway",
+      "trackConfigId": "normal",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 83,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "ks_nissan_skyline_r34",
+        "gd_toyota_supra_gr",
+        "bmw_1m",
+        "lotus_evora_s"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 12500,
+        "second": 7500,
+        "third": 5000,
+        "fourth": 3100,
+        "fifth": 1900,
+        "other": 1000,
+        "fastestLapBonus": 1900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "club_4",
+      "name": "Race 4: Laguna Seca",
+      "trackId": "ks_laguna_seca",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 84,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "ks_porsche_cayman_gt4_std",
+        "some1_corvette_c4_zr1_1990",
+        "tvr_tamora_2002",
+        "j8_honda_nsx_na1_type_r"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 14000,
+        "second": 8400,
+        "third": 5600,
+        "fourth": 3500,
+        "fifth": 2100,
+        "other": 1100,
+        "fastestLapBonus": 2100
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

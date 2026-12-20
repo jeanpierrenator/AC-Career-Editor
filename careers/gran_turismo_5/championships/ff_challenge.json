@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "ff_challenge",
+  "name": "FF Challenge",
+  "description": "Front-engine, front-wheel-drive street cars battle it out on technical circuits.",
+  "category": "Beginner",
+  "difficulty": 1,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [
+      "FWD"
+    ],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": 230,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 15000,
+    "second": 9000,
+    "third": 5500
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "j8_honda_civic_ek9_type_r_98"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "ff_1",
+      "name": "Race 1: Tsukuba Short",
+      "trackId": "ddm_gts_tsukuba",
+      "trackConfigId": "short",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 75,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "j8_honda_civic_eg6",
+        "dj_peugeot_106_rallye_s2_1996",
+        "abarth500",
+        "gti_2001_golf"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "11:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 5500,
+        "second": 3300,
+        "third": 2200,
+        "fourth": 1400,
+        "fifth": 800,
+        "other": 450,
+        "fastestLapBonus": 800
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ff_2",
+      "name": "Race 2: Brands Hatch Indy",
+      "trackId": "ks_brands_hatch",
+      "trackConfigId": "indy",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 77,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "mini_cooper_s_2005",
+        "ks_alfa_mito_qv",
+        "bsk_peugeot_208_gti_unlock",
+        "drks_renault_clio_rs_4"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "14:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6000,
+        "second": 3600,
+        "third": 2400,
+        "fourth": 1500,
+        "fifth": 900,
+        "other": 500,
+        "fastestLapBonus": 900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "ff_3",
+      "name": "Race 3: Deep Forest Raceway",
+      "trackId": "deepforest_raceway",
+      "trackConfigId": "normal",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 78,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "rng_honda_integra_dc2_typer98",
+        "j8_honda_civic_ek9_type_r_98",
+        "drks_renault_clio_rs_4",
+        "bsk_peugeot_208_gti_unlock"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 7000,
+        "second": 4200,
+        "third": 2800,
+        "fourth": 1750,
+        "fifth": 1050,
+        "other": 550,
+        "fastestLapBonus": 1050
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

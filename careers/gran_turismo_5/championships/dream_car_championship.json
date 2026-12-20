@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "dream_car_championship",
+  "name": "Dream Car Championship",
+  "description": "Group C and LMP1 legends clash in a 4-round endurance sprint championship.",
+  "category": "Extreme",
+  "difficulty": 5,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [
+      "ks_mazda_787b",
+      "ks_mercedes_c9",
+      "f302_jaguar_xjr-9_lm",
+      "legion_peugeot_905evo",
+      "ddm_minolta_toyota_88c-v",
+      "f302_audi_r10_tdi_2006",
+      "bentley_speed8",
+      "ks_audi_r18_etron_quattro",
+      "ks_porsche_919_hybrid_2016",
+      "ks_toyota_ts040",
+      "legion_toyota_ts020",
+      "lmp900_nissan390gt1"
+    ],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 350000,
+    "second": 210000,
+    "third": 130000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "Toyota_7_Race_Car"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "dream_1",
+      "name": "Race 1: Monza",
+      "trackId": "monza",
+      "trackConfigId": "",
+      "laps": 6,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 93,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "ks_mazda_787b",
+        "ks_mercedes_c9",
+        "f302_audi_r10_tdi_2006",
+        "bentley_speed8",
+        "ks_porsche_919_hybrid_2016"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 95000,
+        "second": 57000,
+        "third": 38000,
+        "fourth": 23750,
+        "fifth": 14250,
+        "other": 7600,
+        "fastestLapBonus": 14250
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "dream_2",
+      "name": "Race 2: Spa-Francorchamps",
+      "trackId": "spa",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 94,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "ks_audi_r18_etron_quattro",
+        "ks_toyota_ts040",
+        "ks_porsche_919_hybrid_2016",
+        "legion_peugeot_905evo"
+      ],
+      "weatherId": "6_mid_clouds",
+      "timeOfDay": "15:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 110000,
+        "second": 66000,
+        "third": 44000,
+        "fourth": 27500,
+        "fifth": 16500,
+        "other": 8800,
+        "fastestLapBonus": 16500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "dream_3",
+      "name": "Race 3: Suzuka GP",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukagp",
+      "laps": 6,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 95,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "ddm_minolta_toyota_88c-v",
+        "ks_mazda_787b",
+        "f302_jaguar_xjr-9_lm",
+        "legion_toyota_ts020"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 120000,
+        "second": 72000,
+        "third": 48000,
+        "fourth": 30000,
+        "fifth": 18000,
+        "other": 9600,
+        "fastestLapBonus": 18000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "dream_4",
+      "name": "Race 4: Circuit de la Sarthe (24h)",
+      "trackId": "sx_lemans",
+      "trackConfigId": "chicane",
+      "laps": 4,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 96,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "ks_porsche_919_hybrid_2016",
+        "ks_audi_r18_etron_quattro",
+        "ks_mazda_787b",
+        "ks_mercedes_c9",
+        "bentley_speed8"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "19:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 150000,
+        "second": 90000,
+        "third": 60000,
+        "fourth": 37500,
+        "fifth": 22500,
+        "other": 12000,
+        "fastestLapBonus": 22500
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

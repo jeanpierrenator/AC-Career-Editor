@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "gran_turismo_rally",
+  "name": "Gran Turismo Rally",
+  "description": "Point-to-point and dirt/tarmac rally stages in AWD rally machinery.",
+  "category": "Special Events",
+  "difficulty": 4,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "rally"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 130000,
+    "second": 78000,
+    "third": 48000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "iku_gt7_suzuki_escudo_pp_98"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "rally_1",
+      "name": "Stage 1: Eldora Dirt",
+      "trackId": "aa_eldora",
+      "trackConfigId": "dirt",
+      "laps": 4,
+      "startingPosition": 6,
+      "aiCount": 5,
+      "aiLevel": 86,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_toyota_celica_st185",
+        "WRC_Subaru_Impreza_99",
+        "ks_audi_sport_quattro_rally"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "11:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 38000,
+        "second": 22800,
+        "third": 15200,
+        "fourth": 9500,
+        "fifth": 5700,
+        "other": 3050,
+        "fastestLapBonus": 5700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "rally_2",
+      "name": "Stage 2: Krajiska Zmija Dirt",
+      "trackId": "krajiskazmija",
+      "trackConfigId": "dirt",
+      "laps": 2,
+      "startingPosition": 4,
+      "aiCount": 3,
+      "aiLevel": 88,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "WRC_Subaru_Impreza_99",
+        "hdt_wdt_toyota_yaris_wrc",
+        "ks_audi_sport_quattro_rally"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 45000,
+        "second": 27000,
+        "third": 18000,
+        "fourth": 11250,
+        "fifth": 6750,
+        "other": 3600,
+        "fastestLapBonus": 6750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "rally_3",
+      "name": "Stage 3: Pikes Peak Hillclimb",
+      "trackId": "simtraxx_pikes_peak_0.81",
+      "trackConfigId": "pp100ahc",
+      "laps": 1,
+      "startingPosition": 4,
+      "aiCount": 3,
+      "aiLevel": 90,
+      "aiAggression": 40,
+      "opponentCarIds": [
+        "ks_audi_sport_quattro_rally",
+        "hdt_wdt_toyota_yaris_wrc",
+        "iku_gt7_suzuki_escudo_pp_98"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 55000,
+        "second": 33000,
+        "third": 22000,
+        "fourth": 13750,
+        "fifth": 8250,
+        "other": 4400,
+        "fastestLapBonus": 8250
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

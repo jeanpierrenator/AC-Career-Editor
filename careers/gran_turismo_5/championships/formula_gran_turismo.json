@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "formula_gran_turismo",
+  "name": "Formula Gran Turismo",
+  "description": "The pinnacle of open-wheel racing in Gran Turismo 5.",
+  "category": "Extreme",
+  "difficulty": 5,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "formula"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 450000,
+    "second": 270000,
+    "third": 165000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "lotus_exos_125_s1"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "fgt_1",
+      "name": "Race 1: Indianapolis GP",
+      "trackId": "indianapolis_2013",
+      "trackConfigId": "indy_gp",
+      "laps": 8,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 93,
+      "aiAggression": 55,
+      "opponentCarIds": [
+        "lotus_exos_125",
+        "lotus_exos_125_s1",
+        "ks_ferrari_f2004"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 120000,
+        "second": 72000,
+        "third": 48000,
+        "fourth": 30000,
+        "fifth": 18000,
+        "other": 9600,
+        "fastestLapBonus": 18000
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "fgt_2",
+      "name": "Race 2: C\u00F4te d\u0027Azur (Monaco)",
+      "trackId": "RealMonaco",
+      "trackConfigId": "",
+      "laps": 8,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 94,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "lotus_exos_125",
+        "lotus_exos_125_s1",
+        "ks_ferrari_f2004"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 135000,
+        "second": 81000,
+        "third": 54000,
+        "fourth": 33750,
+        "fifth": 20250,
+        "other": 10800,
+        "fastestLapBonus": 20250
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "fgt_3",
+      "name": "Race 3: Suzuka GP",
+      "trackId": "rt_suzuka",
+      "trackConfigId": "suzukagp",
+      "laps": 7,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 95,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "lotus_exos_125_s1",
+        "ks_ferrari_f2004",
+        "lotus_98t"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 150000,
+        "second": 90000,
+        "third": 60000,
+        "fourth": 37500,
+        "fifth": 22500,
+        "other": 12000,
+        "fastestLapBonus": 22500
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "fgt_4",
+      "name": "Race 4: N\u00FCrburgring GP",
+      "trackId": "ks_nurburgring",
+      "trackConfigId": "layout_gp_a",
+      "laps": 7,
+      "startingPosition": 14,
+      "aiCount": 13,
+      "aiLevel": 96,
+      "aiAggression": 60,
+      "opponentCarIds": [
+        "lotus_exos_125_s1",
+        "ks_ferrari_f2004",
+        "lotus_exos_125"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "17:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 165000,
+        "second": 99000,
+        "third": 66000,
+        "fourth": 41250,
+        "fifth": 24750,
+        "other": 13200,
+        "fastestLapBonus": 24750
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

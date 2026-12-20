@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "gran_turismo_karting_experience",
+  "name": "Gran Turismo Karting Experience",
+  "description": "GT5\u0027s signature karting special event! Tight wheel-to-wheel racing on compact kart circuits.",
+  "category": "Special Events",
+  "difficulty": 1,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "kart"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 15000,
+    "second": 9000,
+    "third": 5500
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "gokart125s"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "kart_1",
+      "name": "Race 1: Kartland",
+      "trackId": "kartland",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 78,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "gokart050",
+        "gokart100"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "11:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 4500,
+        "second": 2700,
+        "third": 1800,
+        "fourth": 1100,
+        "fifth": 700,
+        "other": 350,
+        "fastestLapBonus": 700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "kart_2",
+      "name": "Race 2: Zhejiang Kart",
+      "trackId": "st_zhejiang",
+      "trackConfigId": "layout_kart",
+      "laps": 5,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 82,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "gokart100",
+        "gokart125"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6000,
+        "second": 3600,
+        "third": 2400,
+        "fourth": 1500,
+        "fifth": 900,
+        "other": 500,
+        "fastestLapBonus": 900
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "kart_3",
+      "name": "Race 3: Autumn Ring Mini",
+      "trackId": "autumnringmini",
+      "trackConfigId": "",
+      "laps": 5,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "gokart125",
+        "gokart125s"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "16:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 7500,
+        "second": 4500,
+        "third": 3000,
+        "fourth": 1900,
+        "fifth": 1100,
+        "other": 600,
+        "fastestLapBonus": 1100
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

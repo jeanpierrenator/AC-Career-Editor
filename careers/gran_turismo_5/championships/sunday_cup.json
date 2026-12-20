@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "sunday_cup",
+  "name": "Sunday Cup",
+  "description": "The classic Gran Turismo entry event for street cars up to 200 bhp. Perfect for your first used car.",
+  "category": "Beginner",
+  "difficulty": 1,
+  "entryConditions": {
+    "allowedCountries": [],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": 200,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 12000,
+    "second": 7500,
+    "third": 4500
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "ks_toyota_gt86"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "sunday_1",
+      "name": "Race 1: Autumn Ring Mini",
+      "trackId": "autumnringmini",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 72,
+      "aiAggression": 20,
+      "opponentCarIds": [
+        "exmods_niss_micra11",
+        "lm_twingo",
+        "j8_suzuki_cappuccino_ea11r",
+        "dj_peugeot_106_rallye_s2_1996",
+        "ks_mazda_miata"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "10:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 4500,
+        "second": 2700,
+        "third": 1800,
+        "fourth": 1100,
+        "fifth": 700,
+        "other": 350,
+        "fastestLapBonus": 700
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "sunday_2",
+      "name": "Race 2: Tsukuba Circuit",
+      "trackId": "ddm_gts_tsukuba",
+      "trackConfigId": "full",
+      "laps": 3,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 74,
+      "aiAggression": 20,
+      "opponentCarIds": [
+        "ks_toyota_ae86",
+        "j8_vw_golf_mk1_gti",
+        "honda_prelude_88",
+        "abarth500",
+        "ks_mazda_miata"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "14:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 5000,
+        "second": 3000,
+        "third": 2000,
+        "fourth": 1250,
+        "fifth": 750,
+        "other": 400,
+        "fastestLapBonus": 750
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "sunday_3",
+      "name": "Race 3: Grand Valley Speedway",
+      "trackId": "grand_valley",
+      "trackConfigId": "grand_valley",
+      "laps": 2,
+      "startingPosition": 8,
+      "aiCount": 7,
+      "aiLevel": 76,
+      "aiAggression": 25,
+      "opponentCarIds": [
+        "ks_mazda_mx5_nd",
+        "ks_alfa_mito_qv",
+        "mini_cooper_s_2005",
+        "j8_honda_civic_eg6",
+        "ks_toyota_gt86"
+      ],
+      "weatherId": "5_light_clouds",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 6000,
+        "second": 3600,
+        "third": 2400,
+        "fourth": 1500,
+        "fifth": 900,
+        "other": 500,
+        "fastestLapBonus": 900
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}

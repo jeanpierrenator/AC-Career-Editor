@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "muscle_car_championship",
+  "name": "Muscle Car Championship",
+  "description": "American V8 and V10 muscle \u0026 sports cars.",
+  "category": "Amateur",
+  "difficulty": 2,
+  "entryConditions": {
+    "allowedCountries": [
+      "USA"
+    ],
+    "allowedBrands": [],
+    "allowedClasses": [
+      "street"
+    ],
+    "allowedDrivetrains": [],
+    "requiredTags": [],
+    "allowedCarIds": [],
+    "excludedCarIds": [],
+    "minBhp": null,
+    "maxBhp": null,
+    "minWeightKg": null,
+    "maxWeightKg": null,
+    "minYear": null,
+    "maxYear": null
+  },
+  "prizeMoney": {
+    "first": 38000,
+    "second": 23000,
+    "third": 14000
+  },
+  "prizeCar": {
+    "mode": "Single",
+    "carIds": [
+      "shelby_cobra_427sc"
+    ],
+    "minPosition": 1,
+    "allowDuplicate": false
+  },
+  "races": [
+    {
+      "id": "muscle_1",
+      "name": "Race 1: Daytona Road Course",
+      "trackId": "daytona_2017",
+      "trackConfigId": "roadcourse",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 81,
+      "aiAggression": 30,
+      "opponentCarIds": [
+        "some1_corvette_c4_zr1_1990",
+        "ks_ford_mustang_2015",
+        "pb_corvette_z06_02",
+        "a3dr_viper_rt10"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "13:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 13000,
+        "second": 7800,
+        "third": 5200,
+        "fourth": 3250,
+        "fifth": 1950,
+        "other": 1050,
+        "fastestLapBonus": 1950
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "muscle_2",
+      "name": "Race 2: Laguna Seca",
+      "trackId": "ks_laguna_seca",
+      "trackConfigId": "",
+      "laps": 4,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 83,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "a3dr_boss302_laguna_seca",
+        "ks_corvette_c7_stingray",
+        "pb_vette_z06_06",
+        "a3dr_viper_rt10"
+      ],
+      "weatherId": "3_clear",
+      "timeOfDay": "15:00",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 14500,
+        "second": 8700,
+        "third": 5800,
+        "fourth": 3600,
+        "fifth": 2200,
+        "other": 1150,
+        "fastestLapBonus": 2200
+      },
+      "overrideEntryConditions": null
+    },
+    {
+      "id": "muscle_3",
+      "name": "Race 3: Watkins Glen Boot",
+      "trackId": "lilski_watkins_glen",
+      "trackConfigId": "boot",
+      "laps": 3,
+      "startingPosition": 10,
+      "aiCount": 9,
+      "aiLevel": 85,
+      "aiAggression": 35,
+      "opponentCarIds": [
+        "gbe_viper_gts_fbo",
+        "pb_vette_z06_06",
+        "ks_corvette_c7_stingray",
+        "a3dr_boss302_laguna_seca"
+      ],
+      "weatherId": "4_mid_clear",
+      "timeOfDay": "16:30",
+      "sunAngle": null,
+      "timeMultiplier": 1,
+      "ambientTempC": 22,
+      "roadTempC": 28,
+      "windSpeedMinKmh": 0,
+      "windSpeedMaxKmh": 0,
+      "windDirectionDeg": 0,
+      "trackGripPercent": 98,
+      "payouts": {
+        "first": 16500,
+        "second": 9900,
+        "third": 6600,
+        "fourth": 4100,
+        "fifth": 2500,
+        "other": 1300,
+        "fastestLapBonus": 2500
+      },
+      "overrideEntryConditions": null
+    }
+  ]
+}
