@@ -1,9 +1,13 @@
 ﻿<Window x:Class="AcCareerLauncher.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="AC Career Launcher" Height="820" Width="1060" MinHeight="660" MinWidth="860"
+        xmlns:views="clr-namespace:AcCareerLauncher.Views"
+        Title="AC Career Launcher" Height="860" Width="1220" MinHeight="700" MinWidth="960"
         WindowStartupLocation="CenterScreen">
-    <Grid Margin="12">
+    <Grid>
+        <views:GraphicalCareerView x:Name="GraphicalView" Visibility="Visible"/>
+
+        <Grid x:Name="DebugViewRoot" Margin="12" Visibility="Collapsed">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -15,6 +19,7 @@
         <!-- AC install path -->
         <GroupBox Grid.Row="0" Header="Assetto Corsa installation" Padding="8">
             <DockPanel LastChildFill="True">
+                <Button x:Name="GraphicalModeButton" DockPanel.Dock="Right" Content="🎮 Graphical Mode" Width="125" Margin="8,0,0,0" Click="GraphicalModeButton_Click"/>
                 <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse..." Width="90" Margin="8,0,0,0" Click="BrowseButton_Click"/>
                 <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Reload" Width="80" Margin="8,0,0,0" Click="RefreshButton_Click"/>
                 <TextBox x:Name="AcPathBox" VerticalContentAlignment="Center"/>
@@ -411,5 +416,6 @@
         <GroupBox Grid.Row="4" Header="Log" Padding="4" Margin="0,8,0,0">
             <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="12" BorderThickness="0"/>
         </GroupBox>
+        </Grid>
     </Grid>
 </Window>
