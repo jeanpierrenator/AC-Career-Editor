@@ -37,6 +37,7 @@ public class RaceIniWriter
         var aiCount = Math.Clamp(config.AiCount, 0, 19);
         var totalCars = 1 + aiCount;
         var aiLevel = Math.Clamp(config.AiLevel, 50, 100);
+        var aiAggression = Math.Clamp(config.AiAggression, 0, 100);
         var startingPosition = Math.Clamp(config.StartingPosition, 1, totalCars);
         var driverName = string.IsNullOrWhiteSpace(config.DriverName) ? "Player" : config.DriverName.Trim();
         var sessionName = string.IsNullOrWhiteSpace(config.SessionName) ? "Test Race" : config.SessionName.Trim();
@@ -75,17 +76,23 @@ public class RaceIniWriter
 
         for (var i = 1; i <= aiCount; i++)
         {
-            var aiSkin = ResolveAiSkin(config, i);
+            var slot = i - 1 < config.AiOpponents.Count ? config.AiOpponents[i - 1] : null;
+            var aiModel = slot is not null && !string.IsNullOrWhiteSpace(slot.CarId) ? slot.CarId : config.CarId;
+            var aiSkin = slot is not null ? slot.SkinId : ResolveAiSkin(config, i);
+            var aiDriverName = slot is not null && !string.IsNullOrWhiteSpace(slot.DriverName)
+                ? slot.DriverName
+                : $"AI Driver {i.ToString(CultureInfo.InvariantCulture)}";
+
             sb.AppendLine($"[CAR_{i.ToString(CultureInfo.InvariantCulture)}]");
             sb.AppendLine("SETUP=");
             sb.AppendLine($"SKIN={aiSkin}");
-            sb.AppendLine($"MODEL={config.CarId}");
+            sb.AppendLine($"MODEL={aiModel}");
             sb.AppendLine("MODEL_CONFIG=");
             sb.AppendLine($"AI_LEVEL={aiLevel.ToString(CultureInfo.InvariantCulture)}");
-            sb.AppendLine("AI_AGGRESSION=0");
+            sb.AppendLine($"AI_AGGRESSION={aiAggression.ToString(CultureInfo.InvariantCulture)}");
             sb.AppendLine("BALLAST=0");
             sb.AppendLine("RESTRICTOR=0");
-            sb.AppendLine($"DRIVER_NAME=AI Driver {i.ToString(CultureInfo.InvariantCulture)}");
+            sb.AppendLine($"DRIVER_NAME={aiDriverName}");
             sb.AppendLine("NATION_CODE=ITA");
             sb.AppendLine("NATIONALITY=it");
             sb.AppendLine();
@@ -105,24 +112,24 @@ public class RaceIniWriter
         sb.AppendLine();
 
         sb.AppendLine("[LIGHTING]");
-        sb.AppendLine("SUN_ANGLE=16");
-        sb.AppendLine("TIME_MULT=1");
+        sb.AppendLine($"SUN_ANGLE={Math.Clamp(config.SunAngle, -80, 80).ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"TIME_MULT={Math.Max(0.1, config.TimeMultiplier).ToString("0.##", CultureInfo.InvariantCulture)}");
         sb.AppendLine("CLOUD_SPEED=0.2");
         sb.AppendLine();
 
         sb.AppendLine("[TEMPERATURE]");
-        sb.AppendLine("AMBIENT=20");
-        sb.AppendLine("ROAD=26");
+        sb.AppendLine($"AMBIENT={config.AmbientTempC.ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"ROAD={config.RoadTempC.ToString(CultureInfo.InvariantCulture)}");
         sb.AppendLine();
 
         sb.AppendLine("[WIND]");
-        sb.AppendLine("SPEED_KMH_MIN=0");
-        sb.AppendLine("SPEED_KMH_MAX=0");
-        sb.AppendLine("DIRECTION_DEG=0");
+        sb.AppendLine($"SPEED_KMH_MIN={Math.Max(0, config.WindSpeedMinKmh).ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"SPEED_KMH_MAX={Math.Max(config.WindSpeedMinKmh, config.WindSpeedMaxKmh).ToString(CultureInfo.InvariantCulture)}");
+        sb.AppendLine($"DIRECTION_DEG={((config.WindDirectionDeg % 360 + 360) % 360).ToString(CultureInfo.InvariantCulture)}");
         sb.AppendLine();
 
         sb.AppendLine("[DYNAMIC_TRACK]");
-        sb.AppendLine("SESSION_START=98");
+        sb.AppendLine($"SESSION_START={Math.Clamp(config.TrackGripPercent, 0, 100).ToString(CultureInfo.InvariantCulture)}");
         sb.AppendLine("RANDOMNESS=0");
         sb.AppendLine("SESSION_TRANSFER=80");
         sb.AppendLine("LAP_GAIN=30");

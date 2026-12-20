@@ -3,6 +3,9 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using AcCareerCore.Models;
+using AcCareerCore.Services;
 using AcCareerLauncher.Models;
 using AcCareerLauncher.Services;
 using Microsoft.Win32;
@@ -16,8 +19,13 @@ public partial class MainWindow : Window
     private const string StartMidLabel = "Mid-Grid";
     private const string StartBackLabel = "Back of Grid";
 
+    private static readonly Brush EligibleBrush = new SolidColorBrush(Color.FromRgb(0x1B, 0x6E, 0x2D));
+    private static readonly Brush IneligibleBrush = new SolidColorBrush(Color.FromRgb(0xB7, 0x1C, 0x1C));
+
     private readonly AcPathService _pathService = new();
-    private readonly CarCatalogService _catalogService;
+    private readonly AcCatalogService _catalogService;
+    private readonly CareerPackageService _packageService = new();
+    private readonly RaceEligibilityService _eligibilityService = new();
     private readonly CareerService _careerService = new();
     private readonly RewardCalculator _rewardCalculator = new();
     private readonly RaceIniWriter _iniWriter = new();
@@ -29,11 +37,12 @@ public partial class MainWindow : Window
 
     private IReadOnlyList<CarInfo> _catalog = Array.Empty<CarInfo>();
     private Dictionary<string, CarInfo> _catalogById = new(StringComparer.OrdinalIgnoreCase);
+    private HashSet<string> _installedTrackKeys = new(StringComparer.OrdinalIgnoreCase);
     private bool _suppressUiEvents;
 
     public MainWindow()
     {
-        _catalogService = new CarCatalogService(_pathService);
+        _catalogService = new AcCatalogService(_pathService);
 
         InitializeComponent();
         _settings = AppSettings.Load();
@@ -53,10 +62,16 @@ public partial class MainWindow : Window
             AcPathBox.Text = _settings.AcRootPath;
         }
 
-        RefreshCareerStatus();
-        RefreshHistoryGrid();
-        UpdateEstimatedPurse();
         ValidateAcPath(log: false);
+
+        if (!string.IsNullOrWhiteSpace(_settings.LastCareerPath)
+            && File.Exists(Path.Combine(_settings.LastCareerPath, "career.json")))
+        {
+            TryLoadCareerPackage(_settings.LastCareerPath, log: false);
+        }
+
+        RefreshAllCareerViews();
+        UpdateEstimatedPurse();
     }
 
     protected override void OnClosed(EventArgs e)
@@ -90,6 +105,91 @@ public partial class MainWindow : Window
         ValidateAcPath(log: true);
     }
 
+    private void BrowseCareerButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFolderDialog
+        {
+            Title = "Select a Career Pack folder (containing career.json)"
+        };
+
+        if (!string.IsNullOrWhiteSpace(_settings.LastCareerPath) && Directory.Exists(_settings.LastCareerPath))
+        {
+            dialog.InitialDirectory = _settings.LastCareerPath;
+        }
+
+        if (dialog.ShowDialog(this) == true)
+        {
+            TryLoadCareerPackage(dialog.FolderName, log: true);
+        }
+    }
+
+    private void ReloadCareerButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_careerService.ActivePackage is not null)
+        {
+            TryLoadCareerPackage(_careerService.ActivePackage.FolderPath, log: true);
+        }
+    }
+
+    private void UnloadCareerButton_Click(object sender, RoutedEventArgs e)
+    {
+        _careerService.UnloadPackage();
+        _settings.LastCareerPath = null;
+        _settings.Save();
+        UpdateCareerPackHeader();
+        RefreshAllCareerViews();
+        _log.Info("Switched to Standalone Career mode.");
+    }
+
+    private void TryLoadCareerPackage(string folderPath, bool log)
+    {
+        try
+        {
+            var package = _packageService.Load(folderPath);
+            _careerService.LoadPackage(package, _catalogById);
+            _settings.LastCareerPath = folderPath;
+            _settings.Save();
+
+            UpdateCareerPackHeader();
+            RefreshAllCareerViews();
+
+            if (log)
+            {
+                _log.Info($"Loaded career pack '{package.Manifest.Name}' ({package.Championships.Count} championship(s), {package.CarList.Cars.Count} car(s)).");
+            }
+
+            if (_catalogById.Count > 0)
+            {
+                var installedCarIds = new HashSet<string>(_catalogById.Keys, StringComparer.OrdinalIgnoreCase);
+                var issues = CareerPackageService.Validate(package, installedCarIds, _installedTrackKeys);
+                foreach (var issue in issues)
+                {
+                    _log.Error($"[Pack] {issue}");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"Failed to load career pack '{folderPath}': {ex.Message}");
+        }
+    }
+
+    private void UpdateCareerPackHeader()
+    {
+        if (_careerService.ActivePackage is { } pkg)
+        {
+            CareerPackStatusText.Text = $"{pkg.Manifest.Name} — {pkg.Championships.Count} championship(s), {pkg.CarList.Cars.Count} car(s) ({pkg.FolderPath})";
+            ReloadCareerButton.IsEnabled = true;
+            UnloadCareerButton.IsEnabled = true;
+        }
+        else
+        {
+            CareerPackStatusText.Text = "Standalone Mode (no career pack loaded)";
+            ReloadCareerButton.IsEnabled = false;
+            UnloadCareerButton.IsEnabled = false;
+        }
+    }
+
     private void DriverNameBox_LostFocus(object sender, RoutedEventArgs e)
     {
         _careerService.UpdateDriverName(DriverNameBox.Text);
@@ -98,9 +198,13 @@ public partial class MainWindow : Window
 
     private void ResetCareerButton_Click(object sender, RoutedEventArgs e)
     {
+        var scopeText = _careerService.HasActivePackage
+            ? $"Reset '{_careerService.ActivePackage!.Manifest.Name}' progress, credits, and garage back to starting defaults?"
+            : "Reset your career credits, garage, and race history back to starting defaults?";
+
         var confirm = MessageBox.Show(
             this,
-            "Reset your career credits, garage, and race history back to starting defaults?",
+            scopeText,
             "Reset Career",
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning);
@@ -110,8 +214,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        _careerService.Reset();
-        if (_catalog.Count > 0)
+        _careerService.Reset(_catalogById);
+        if (!_careerService.HasActivePackage && _catalog.Count > 0)
         {
             _careerService.EnsureStarterBudget(_catalog.Min(c => c.Price));
         }
@@ -142,7 +246,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        LoadCareerSkinsForSelectedCar();
+        LoadSkinsForCarCombo(CareerCarCombo, CareerSkinCombo);
         UpdateCareerLaunchEnabled();
     }
 
@@ -158,6 +262,66 @@ public partial class MainWindow : Window
             _careerService.SetPreferredSkin(item.CarId, skinId);
             RefreshGarageGrid(item.CarId);
         }
+    }
+
+    private void ChampCarCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressUiEvents)
+        {
+            return;
+        }
+
+        LoadSkinsForCarCombo(ChampCarCombo, ChampSkinCombo);
+        UpdateChampionshipEligibilityAndLaunch();
+    }
+
+    private void ChampSkinCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressUiEvents)
+        {
+            return;
+        }
+
+        if (ChampCarCombo.SelectedItem is GarageCarItem item && ChampSkinCombo.SelectedItem is string skinId)
+        {
+            _careerService.SetPreferredSkin(item.CarId, skinId);
+            RefreshGarageGrid(item.CarId);
+        }
+    }
+
+    private void ChampionshipsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressUiEvents)
+        {
+            return;
+        }
+
+        RefreshSelectedChampionshipDetails();
+    }
+
+    private void ChampAbandonButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ChampionshipsList.SelectedItem is not ChampionshipListItem item)
+        {
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            this,
+            $"Abandon your current run in '{item.Name}'? Your race points in this run will be lost.",
+            "Abandon Championship",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (confirm != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        _careerService.AbandonChampionship(item.Entry.Definition.Id);
+        _log.Info($"Abandoned championship '{item.Name}'.");
+        RefreshChampionshipsList(item.Entry.Definition.Id);
+        RefreshSelectedChampionshipDetails();
     }
 
     private void CareerPrizeInputs_TextChanged(object sender, TextChangedEventArgs e)
@@ -179,12 +343,16 @@ public partial class MainWindow : Window
             return;
         }
 
-        foreach (var item in CareerCarCombo.Items.OfType<GarageCarItem>())
+        var targetCombo = _careerService.HasActivePackage ? ChampCarCombo : CareerCarCombo;
+        if (targetCombo.IsEnabled)
         {
-            if (string.Equals(item.CarId, selected.CarId, StringComparison.OrdinalIgnoreCase))
+            foreach (var item in targetCombo.Items.OfType<GarageCarItem>())
             {
-                CareerCarCombo.SelectedItem = item;
-                break;
+                if (string.Equals(item.CarId, selected.CarId, StringComparison.OrdinalIgnoreCase))
+                {
+                    targetCombo.SelectedItem = item;
+                    break;
+                }
             }
         }
 
@@ -210,7 +378,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var catalogPrice = _catalogById.TryGetValue(selected.CarId, out var info) ? info.Price : 0;
+        var catalogPrice = GetCatalogPriceForCar(selected.CarId);
         if (_careerService.TrySellCar(selected.CarId, catalogPrice, out var refund, out var error))
         {
             _log.Info($"Sold {selected.DisplayName} for +{refund:N0} Cr. Balance: {_careerService.Profile.Credits:N0} Cr.");
@@ -239,10 +407,46 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_careerService.TryBuyCar(selected.Car, out var error))
+        if (_careerService.HasActivePackage && selected.CareerEntry is not null)
         {
-            _log.Info($"Purchased {selected.DisplayName} for {selected.Car.Price:N0} Cr. Balance: {_careerService.Profile.Credits:N0} Cr.");
-            RefreshAllCareerViews(selectCarId: selected.Car.CarId);
+            if (_careerService.TryBuyCareerCar(selected.CareerEntry, selected.InstalledCar, buyAftermarket: false, out var paid, out var error))
+            {
+                _log.Info($"Purchased {selected.DisplayName} (New) for {paid:N0} Cr. Balance: {_careerService.Profile.Credits:N0} Cr.");
+                RefreshAllCareerViews(selectCarId: selected.CarId);
+            }
+            else
+            {
+                _log.Error(error);
+            }
+
+            return;
+        }
+
+        if (selected.InstalledCar is not null)
+        {
+            if (_careerService.TryBuyCar(selected.InstalledCar, out var error))
+            {
+                _log.Info($"Purchased {selected.DisplayName} for {selected.InstalledCar.Price:N0} Cr. Balance: {_careerService.Profile.Credits:N0} Cr.");
+                RefreshAllCareerViews(selectCarId: selected.CarId);
+            }
+            else
+            {
+                _log.Error(error);
+            }
+        }
+    }
+
+    private void BuyAftermarketButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (DealershipGrid.SelectedItem is not DealershipRow selected || selected.CareerEntry is null)
+        {
+            return;
+        }
+
+        if (_careerService.TryBuyCareerCar(selected.CareerEntry, selected.InstalledCar, buyAftermarket: true, out var paid, out var error))
+        {
+            _log.Info($"Purchased {selected.DisplayName} (Aftermarket) for {paid:N0} Cr. Balance: {_careerService.Profile.Credits:N0} Cr.");
+            RefreshAllCareerViews(selectCarId: selected.CarId);
         }
         else
         {
@@ -272,6 +476,7 @@ public partial class MainWindow : Window
         {
             _catalog = Array.Empty<CarInfo>();
             _catalogById.Clear();
+            _installedTrackKeys.Clear();
             CarCombo.Items.Clear();
             TrackCombo.Items.Clear();
             ConfigCombo.Items.Clear();
@@ -290,10 +495,10 @@ public partial class MainWindow : Window
 
     private void PopulateContent(string acRoot)
     {
-        _catalog = _catalogService.LoadCatalog(acRoot);
+        _catalog = _catalogService.LoadCarCatalog(acRoot);
         _catalogById = _catalog.ToDictionary(c => c.CarId, StringComparer.OrdinalIgnoreCase);
 
-        if (_catalog.Count > 0 && _careerService.EnsureStarterBudget(_catalog.Min(c => c.Price)))
+        if (!_careerService.HasActivePackage && _catalog.Count > 0 && _careerService.EnsureStarterBudget(_catalog.Min(c => c.Price)))
         {
             _log.Info($"Adjusted starting budget to {_careerService.Profile.Credits:N0} Cr to match installed cars.");
         }
@@ -305,6 +510,23 @@ public partial class MainWindow : Window
         }
 
         var tracks = _pathService.ListTracks(acRoot);
+        _installedTrackKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var trackId in tracks)
+        {
+            var configs = _pathService.ListTrackConfigs(acRoot, trackId);
+            if (configs.Count == 0)
+            {
+                _installedTrackKeys.Add(trackId);
+            }
+            else
+            {
+                foreach (var cfg in configs)
+                {
+                    _installedTrackKeys.Add($"{trackId}/{cfg}");
+                }
+            }
+        }
+
         PopulateCombo(TrackCombo, tracks);
         PopulateCombo(CareerTrackCombo, tracks);
 
@@ -378,11 +600,26 @@ public partial class MainWindow : Window
 
     private void RefreshAllCareerViews(string? selectCarId = null)
     {
+        var hasPack = _careerService.HasActivePackage;
+        PackageCareerPanel.Visibility = hasPack ? Visibility.Visible : Visibility.Collapsed;
+        StandaloneCareerPanel.Visibility = hasPack ? Visibility.Collapsed : Visibility.Visible;
+        BuyAftermarketButton.Visibility = hasPack ? Visibility.Visible : Visibility.Collapsed;
+
         RefreshCareerStatus();
         RefreshGarageViews(selectCarId);
         RefreshDealershipGrid();
         RefreshHistoryGrid();
-        UpdateCareerLaunchEnabled();
+
+        if (hasPack)
+        {
+            var selectedChampId = (ChampionshipsList.SelectedItem as ChampionshipListItem)?.Entry.Definition.Id;
+            RefreshChampionshipsList(selectedChampId);
+            RefreshSelectedChampionshipDetails();
+        }
+        else
+        {
+            UpdateCareerLaunchEnabled();
+        }
     }
 
     private void RefreshCareerStatus()
@@ -402,16 +639,26 @@ public partial class MainWindow : Window
 
     private void RefreshGarageViews(string? selectCarId = null)
     {
-        var previousSelectedId = selectCarId ?? (CareerCarCombo.SelectedItem as GarageCarItem)?.CarId;
         var items = BuildGarageItems();
+        PopulateGarageCarCombo(CareerCarCombo, items, selectCarId);
+        PopulateGarageCarCombo(ChampCarCombo, items, selectCarId);
 
+        NoOwnedCarsBanner.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LoadSkinsForCarCombo(CareerCarCombo, CareerSkinCombo);
+        LoadSkinsForCarCombo(ChampCarCombo, ChampSkinCombo);
+        RefreshGarageGrid(selectCarId);
+    }
+
+    private void PopulateGarageCarCombo(ComboBox combo, List<GarageCarItem> items, string? selectCarId)
+    {
+        var previousSelectedId = selectCarId ?? (combo.SelectedItem as GarageCarItem)?.CarId;
         _suppressUiEvents = true;
         try
         {
-            CareerCarCombo.Items.Clear();
+            combo.Items.Clear();
             foreach (var item in items)
             {
-                CareerCarCombo.Items.Add(item);
+                combo.Items.Add(item);
             }
 
             if (items.Count > 0)
@@ -419,17 +666,13 @@ public partial class MainWindow : Window
                 var idx = previousSelectedId is not null
                     ? items.FindIndex(i => string.Equals(i.CarId, previousSelectedId, StringComparison.OrdinalIgnoreCase))
                     : 0;
-                CareerCarCombo.SelectedIndex = idx >= 0 ? idx : 0;
+                combo.SelectedIndex = idx >= 0 ? idx : 0;
             }
         }
         finally
         {
             _suppressUiEvents = false;
         }
-
-        NoOwnedCarsBanner.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        LoadCareerSkinsForSelectedCar();
-        RefreshGarageGrid(previousSelectedId);
     }
 
     private void RefreshGarageGrid(string? selectCarId = null)
@@ -450,19 +693,33 @@ public partial class MainWindow : Window
     private List<GarageCarItem> BuildGarageItems()
     {
         var list = new List<GarageCarItem>(_careerService.Profile.OwnedCars.Count);
+        var packCarsById = GetPackCarsById();
+
         foreach (var owned in _careerService.Profile.OwnedCars)
         {
             _catalogById.TryGetValue(owned.CarId, out var info);
-            var catalogPrice = info?.Price ?? owned.PurchasePrice;
+            packCarsById.TryGetValue(owned.CarId, out var packCar);
+
+            var displayName = !string.IsNullOrWhiteSpace(packCar?.DisplayName)
+                ? packCar.DisplayName
+                : (info?.DisplayName ?? owned.CarId);
+            var brand = !string.IsNullOrWhiteSpace(packCar?.Brand) ? packCar.Brand : (info?.Brand ?? string.Empty);
+            var carClass = !string.IsNullOrWhiteSpace(packCar?.CarClass) ? packCar.CarClass : (info?.CarClass ?? "-");
+            var bhpText = packCar?.Bhp.HasValue == true
+                ? $"{packCar.Bhp.Value} bhp"
+                : (info?.BhpText ?? "-");
+
+            var catalogPrice = packCar?.Price ?? info?.Price ?? owned.PurchasePrice;
             var sellValue = _careerService.GetSellValue(owned, catalogPrice);
 
             list.Add(new GarageCarItem
             {
                 CarId = owned.CarId,
-                DisplayName = info?.DisplayName ?? owned.CarId,
-                Brand = info?.Brand ?? string.Empty,
-                CarClass = info?.CarClass ?? "-",
-                BhpText = info?.BhpText ?? "-",
+                DisplayName = displayName,
+                Brand = brand,
+                CarClass = carClass,
+                BhpText = bhpText,
+                AcquiredFrom = owned.AcquiredFrom,
                 PreferredSkinId = owned.PreferredSkinId,
                 Races = owned.Races,
                 Wins = owned.Wins,
@@ -475,35 +732,29 @@ public partial class MainWindow : Window
         return list;
     }
 
-    private void LoadCareerSkinsForSelectedCar()
+    private void LoadSkinsForCarCombo(ComboBox carCombo, ComboBox skinCombo)
     {
         _suppressUiEvents = true;
         try
         {
-            CareerSkinCombo.Items.Clear();
+            skinCombo.Items.Clear();
 
-            if (CareerCarCombo.SelectedItem is not GarageCarItem selected)
+            if (carCombo.SelectedItem is not GarageCarItem selected || selected.AvailableSkins.Count == 0)
             {
-                CareerSkinCombo.IsEnabled = false;
-                return;
-            }
-
-            if (selected.AvailableSkins.Count == 0)
-            {
-                CareerSkinCombo.IsEnabled = false;
+                skinCombo.IsEnabled = false;
                 return;
             }
 
             foreach (var skin in selected.AvailableSkins)
             {
-                CareerSkinCombo.Items.Add(skin);
+                skinCombo.Items.Add(skin);
             }
 
-            CareerSkinCombo.IsEnabled = true;
+            skinCombo.IsEnabled = true;
             var preferredIdx = selected.AvailableSkins
                 .ToList()
                 .FindIndex(s => string.Equals(s, selected.PreferredSkinId, StringComparison.OrdinalIgnoreCase));
-            CareerSkinCombo.SelectedIndex = preferredIdx >= 0 ? preferredIdx : 0;
+            skinCombo.SelectedIndex = preferredIdx >= 0 ? preferredIdx : 0;
         }
         finally
         {
@@ -511,18 +762,259 @@ public partial class MainWindow : Window
         }
     }
 
+    private void RefreshChampionshipsList(string? selectChampId = null)
+    {
+        var pkg = _careerService.ActivePackage;
+        if (pkg is null)
+        {
+            ChampionshipsList.ItemsSource = null;
+            return;
+        }
+
+        var items = pkg.Championships.Select(entry =>
+        {
+            _careerService.Profile.ChampionshipProgress.TryGetValue(entry.Definition.Id, out var prog);
+            return new ChampionshipListItem(entry, prog);
+        }).ToList();
+
+        _suppressUiEvents = true;
+        try
+        {
+            ChampionshipsList.ItemsSource = items;
+            if (items.Count > 0)
+            {
+                var match = selectChampId is not null
+                    ? items.FirstOrDefault(i => string.Equals(i.Entry.Definition.Id, selectChampId, StringComparison.OrdinalIgnoreCase))
+                    : null;
+                ChampionshipsList.SelectedItem = match ?? items[0];
+            }
+        }
+        finally
+        {
+            _suppressUiEvents = false;
+        }
+    }
+
+    private void RefreshSelectedChampionshipDetails()
+    {
+        if (ChampionshipsList.SelectedItem is not ChampionshipListItem item)
+        {
+            ChampTitleText.Text = "Select a championship";
+            ChampDescText.Text = string.Empty;
+            ChampConditionsText.Text = string.Empty;
+            ChampPrizeText.Text = string.Empty;
+            ChampRacesGrid.ItemsSource = null;
+            ChampStandingsBox.Visibility = Visibility.Collapsed;
+            ChampAbandonButton.Visibility = Visibility.Collapsed;
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        var def = item.Entry.Definition;
+        _careerService.Profile.ChampionshipProgress.TryGetValue(def.Id, out var progress);
+        var activeRun = progress?.ActiveRun;
+
+        ChampTitleText.Text = $"{def.Name} ({def.Category}, Difficulty {def.Difficulty})";
+        ChampDescText.Text = string.IsNullOrWhiteSpace(def.Description) ? "No description." : def.Description;
+
+        var prizeCarText = def.PrizeCar.Mode == PrizeCarMode.None || def.PrizeCar.CarIds.Count == 0
+            ? "No prize car"
+            : $"Prize Car (P{def.PrizeCar.MinPosition}+): {def.PrizeCar.Mode} ({string.Join(", ", def.PrizeCar.CarIds)})";
+        ChampPrizeText.Text = $"1st: {def.PrizeMoney.First:N0} Cr | 2nd: {def.PrizeMoney.Second:N0} Cr | 3rd: {def.PrizeMoney.Third:N0} Cr • {prizeCarText}";
+
+        var nextRaceIndex = activeRun?.NextRaceIndex ?? 0;
+        var nextRace = nextRaceIndex >= 0 && nextRaceIndex < def.Races.Count ? def.Races[nextRaceIndex] : null;
+        var effectiveConditions = nextRace?.OverrideEntryConditions ?? def.EntryConditions;
+        ChampConditionsText.Text = $"Entry Rules: {FormatEntryConditions(effectiveConditions)}";
+
+        var raceRows = def.Races.Select((race, idx) =>
+        {
+            var done = activeRun is not null && idx < activeRun.CompletedRaces.Count
+                ? activeRun.CompletedRaces[idx]
+                : null;
+            var status = done is not null
+                ? $"P{done.Position} (+{done.PointsEarned} pts)"
+                : (idx == nextRaceIndex ? "NEXT" : "Pending");
+            return new ChampionshipRaceRow(idx + 1, race, status);
+        }).ToList();
+        ChampRacesGrid.ItemsSource = raceRows;
+
+        if (activeRun is not null)
+        {
+            ChampStandingsBox.Visibility = Visibility.Visible;
+            ChampAbandonButton.Visibility = Visibility.Visible;
+            ChampStandingsGrid.ItemsSource = BuildStandingsRows(activeRun);
+
+            _suppressUiEvents = true;
+            try
+            {
+                foreach (var carItem in ChampCarCombo.Items.OfType<GarageCarItem>())
+                {
+                    if (string.Equals(carItem.CarId, activeRun.CarId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        ChampCarCombo.SelectedItem = carItem;
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                _suppressUiEvents = false;
+            }
+
+            ChampCarCombo.IsEnabled = false;
+            LoadSkinsForCarCombo(ChampCarCombo, ChampSkinCombo);
+        }
+        else
+        {
+            ChampStandingsBox.Visibility = Visibility.Collapsed;
+            ChampAbandonButton.Visibility = Visibility.Collapsed;
+            ChampCarCombo.IsEnabled = true;
+        }
+
+        UpdateChampionshipEligibilityAndLaunch();
+    }
+
+    private void UpdateChampionshipEligibilityAndLaunch()
+    {
+        if (ChampionshipsList.SelectedItem is not ChampionshipListItem item)
+        {
+            ChampEligibilityText.Text = string.Empty;
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        var def = item.Entry.Definition;
+        _careerService.Profile.ChampionshipProgress.TryGetValue(def.Id, out var progress);
+        var nextIndex = progress?.ActiveRun?.NextRaceIndex ?? 0;
+
+        if (def.Races.Count == 0 || nextIndex >= def.Races.Count)
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = "This championship has no races configured.";
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        var nextRace = def.Races[nextIndex];
+        ChampLaunchButton.Content = $"Launch Race {nextIndex + 1}/{def.Races.Count}: {nextRace.Name}";
+
+        if (_catalogById.Count == 0)
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = "Select a valid Assetto Corsa folder first.";
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        if (ChampCarCombo.SelectedItem is not GarageCarItem carItem)
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = "No owned car selected. Buy a car from the Dealership first.";
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        if (!_catalogById.TryGetValue(carItem.CarId, out var installedCar))
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = $"Selected car '{carItem.CarId}' is not installed in Assetto Corsa.";
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        var trackKey = string.IsNullOrEmpty(nextRace.TrackConfigId)
+            ? nextRace.TrackId
+            : $"{nextRace.TrackId}/{nextRace.TrackConfigId}";
+        if (string.IsNullOrWhiteSpace(nextRace.TrackId) || !_installedTrackKeys.Contains(trackKey))
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = $"Track '{trackKey}' for '{nextRace.Name}' is not installed in Assetto Corsa.";
+            ChampLaunchButton.IsEnabled = false;
+            return;
+        }
+
+        var conditions = nextRace.OverrideEntryConditions ?? def.EntryConditions;
+        GetPackCarsById().TryGetValue(carItem.CarId, out var packCar);
+        var eligibility = _eligibilityService.Check(carItem.CarId, conditions, packCar, installedCar);
+
+        if (eligibility.IsEligible)
+        {
+            ChampEligibilityText.Foreground = EligibleBrush;
+            ChampEligibilityText.Text = $"Eligible: {carItem.DisplayName} meets all entry conditions.";
+            ChampLaunchButton.IsEnabled = true;
+        }
+        else
+        {
+            ChampEligibilityText.Foreground = IneligibleBrush;
+            ChampEligibilityText.Text = $"Ineligible: {eligibility.Summary}";
+            ChampLaunchButton.IsEnabled = false;
+        }
+    }
+
+    private List<StandingRow> BuildStandingsRows(ActiveChampionshipRun run)
+    {
+        var entries = new List<(string Name, int Points, bool IsPlayer)>
+        {
+            (_careerService.Profile.DriverName, run.PlayerPoints, true)
+        };
+
+        foreach (var kv in run.AiPoints)
+        {
+            entries.Add((kv.Key, kv.Value, false));
+        }
+
+        return entries
+            .OrderByDescending(e => e.Points)
+            .ThenByDescending(e => e.IsPlayer)
+            .ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase)
+            .Select((e, idx) => new StandingRow(idx + 1, e.IsPlayer ? $"{e.Name} (YOU)" : e.Name, e.Points))
+            .ToList();
+    }
+
     private void RefreshDealershipGrid()
     {
         var query = DealershipSearchBox.Text.Trim();
-        var filtered = _catalog.Where(c =>
-            string.IsNullOrEmpty(query)
-            || c.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || c.Brand.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || c.CarClass.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || c.CarId.Contains(query, StringComparison.OrdinalIgnoreCase));
 
-        var rows = filtered.Select(c => new DealershipRow(c, _careerService.OwnsCar(c.CarId))).ToList();
-        DealershipGrid.ItemsSource = rows;
+        if (_careerService.ActivePackage is { } pkg)
+        {
+            var rows = new List<DealershipRow>();
+            foreach (var entry in pkg.CarList.Cars)
+            {
+                _catalogById.TryGetValue(entry.CarId, out var installed);
+                var displayName = !string.IsNullOrWhiteSpace(entry.DisplayName)
+                    ? entry.DisplayName
+                    : (installed?.DisplayName ?? entry.CarId);
+                var brand = !string.IsNullOrWhiteSpace(entry.Brand) ? entry.Brand : (installed?.Brand ?? string.Empty);
+                var carClass = !string.IsNullOrWhiteSpace(entry.CarClass) ? entry.CarClass : (installed?.CarClass ?? "-");
+
+                if (!string.IsNullOrEmpty(query)
+                    && !displayName.Contains(query, StringComparison.OrdinalIgnoreCase)
+                    && !brand.Contains(query, StringComparison.OrdinalIgnoreCase)
+                    && !carClass.Contains(query, StringComparison.OrdinalIgnoreCase)
+                    && !entry.CarId.Contains(query, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                rows.Add(new DealershipRow(entry, installed, _careerService.OwnsCar(entry.CarId)));
+            }
+
+            DealershipGrid.ItemsSource = rows;
+        }
+        else
+        {
+            var filtered = _catalog.Where(c =>
+                string.IsNullOrEmpty(query)
+                || c.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)
+                || c.Brand.Contains(query, StringComparison.OrdinalIgnoreCase)
+                || c.CarClass.Contains(query, StringComparison.OrdinalIgnoreCase)
+                || c.CarId.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+            var rows = filtered.Select(c => new DealershipRow(c, _careerService.OwnsCar(c.CarId))).ToList();
+            DealershipGrid.ItemsSource = rows;
+        }
+
         UpdateDealershipSelectionUi();
     }
 
@@ -531,6 +1023,7 @@ public partial class MainWindow : Window
         if (DealershipGrid.SelectedItem is not DealershipRow row)
         {
             BuyCarButton.IsEnabled = false;
+            BuyAftermarketButton.IsEnabled = false;
             DealershipSelectionText.Text = "Select a car from the catalog to purchase.";
             return;
         }
@@ -538,15 +1031,56 @@ public partial class MainWindow : Window
         if (row.IsOwned)
         {
             BuyCarButton.IsEnabled = false;
+            BuyAftermarketButton.IsEnabled = false;
             DealershipSelectionText.Text = $"{row.DisplayName} is already in your garage.";
             return;
         }
 
-        var canAfford = _careerService.Profile.Credits >= row.Car.Price;
+        if (row.InstalledCar is null)
+        {
+            BuyCarButton.IsEnabled = false;
+            BuyAftermarketButton.IsEnabled = false;
+            DealershipSelectionText.Text = $"{row.DisplayName} ({row.CarId}) is not installed in your Assetto Corsa folder.";
+            return;
+        }
+
+        if (_careerService.HasActivePackage && row.CareerEntry is { } entry)
+        {
+            if (entry.Availability == CarAvailability.PrizeOnly)
+            {
+                BuyCarButton.IsEnabled = false;
+                BuyAftermarketButton.IsEnabled = false;
+                DealershipSelectionText.Text = $"{row.DisplayName} is a Prize-Only car — win it in a championship!";
+                return;
+            }
+
+            var canBuyNew = entry.CanBuyNew && _careerService.Profile.Credits >= entry.Price;
+            var canBuyUsed = entry.CanBuyAftermarket && _careerService.Profile.Credits >= entry.EffectiveAftermarketPrice;
+
+            BuyCarButton.IsEnabled = canBuyNew;
+            BuyAftermarketButton.IsEnabled = canBuyUsed;
+
+            var parts = new List<string>();
+            if (entry.CanBuyNew)
+            {
+                parts.Add($"New: {entry.Price:N0} Cr");
+            }
+            if (entry.CanBuyAftermarket)
+            {
+                parts.Add($"Aftermarket: {entry.EffectiveAftermarketPrice:N0} Cr");
+            }
+
+            DealershipSelectionText.Text = $"{row.DisplayName} — {string.Join(" | ", parts)}";
+            return;
+        }
+
+        BuyAftermarketButton.IsEnabled = false;
+        var price = row.InstalledCar.Price;
+        var canAfford = _careerService.Profile.Credits >= price;
         BuyCarButton.IsEnabled = canAfford;
         DealershipSelectionText.Text = canAfford
-            ? $"Buy {row.DisplayName} for {row.PriceDisplay}."
-            : $"Need {row.Car.Price - _careerService.Profile.Credits:N0} more Cr to buy {row.DisplayName}.";
+            ? $"Buy {row.DisplayName} for {price:N0} Cr."
+            : $"Need {price - _careerService.Profile.Credits:N0} more Cr to buy {row.DisplayName}.";
     }
 
     private void RefreshHistoryGrid()
@@ -584,6 +1118,91 @@ public partial class MainWindow : Window
         EstPurseText.Text = aiCount == 0
             ? $"Est. Solo Payout: {purse:N0} Cr (add AI for race rewards)"
             : $"Est. 1st Prize: {purse:N0} Cr (+15% Fastest Lap bonus)";
+    }
+
+    private async void ChampLaunchButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (ChampionshipsList.SelectedItem is not ChampionshipListItem champItem
+            || ChampCarCombo.SelectedItem is not GarageCarItem carItem)
+        {
+            return;
+        }
+
+        var def = champItem.Entry.Definition;
+        var run = _careerService.StartOrResumeChampionship(def, carItem.CarId);
+        if (run.NextRaceIndex < 0 || run.NextRaceIndex >= def.Races.Count)
+        {
+            _log.Error("No remaining races in this championship.");
+            return;
+        }
+
+        var race = def.Races[run.NextRaceIndex];
+        _careerService.UpdateDriverName(DriverNameBox.Text);
+
+        var acRoot = AcPathBox.Text.Trim();
+        var skinId = ChampSkinCombo.SelectedItem as string ?? carItem.AvailableSkins.FirstOrDefault() ?? string.Empty;
+        var weatherId = string.IsNullOrWhiteSpace(race.WeatherId)
+            ? _pathService.GetDefaultWeatherId(acRoot)
+            : race.WeatherId;
+
+        var aiOpponents = BuildAiOpponents(race, carItem.CarId, carItem.AvailableSkins);
+
+        var config = new TestRaceConfig
+        {
+            CarId = carItem.CarId,
+            SkinId = skinId,
+            TrackId = race.TrackId,
+            TrackConfigId = race.TrackConfigId,
+            WeatherId = weatherId,
+            Laps = Math.Clamp(race.Laps, 1, 99),
+            AiCount = Math.Clamp(race.AiCount, 0, 19),
+            AiLevel = Math.Clamp(race.AiLevel, 50, 100),
+            AiAggression = Math.Clamp(race.AiAggression, 0, 100),
+            StartingPosition = Math.Clamp(race.StartingPosition, 1, 1 + Math.Clamp(race.AiCount, 0, 19)),
+            DriverName = _careerService.Profile.DriverName,
+            SessionName = $"{def.Name} - {race.Name}",
+            SunAngle = TimeOfDayHelper.ToSunAngle(race.TimeOfDay, race.SunAngle),
+            TimeMultiplier = race.TimeMultiplier,
+            AmbientTempC = race.AmbientTempC,
+            RoadTempC = race.RoadTempC,
+            WindSpeedMinKmh = race.WindSpeedMinKmh,
+            WindSpeedMaxKmh = race.WindSpeedMaxKmh,
+            WindDirectionDeg = race.WindDirectionDeg,
+            TrackGripPercent = race.TrackGripPercent,
+            AvailableSkins = carItem.AvailableSkins,
+            AiOpponents = aiOpponents
+        };
+
+        await LaunchRaceAsync(
+            config,
+            isCareerRace: true,
+            carDisplayName: carItem.DisplayName,
+            championshipContext: new ChampionshipRaceContext(def, race));
+    }
+
+    private List<AiOpponentSlot> BuildAiOpponents(ChampionshipRace race, string playerCarId, IReadOnlyList<string> playerSkins)
+    {
+        var aiCount = Math.Clamp(race.AiCount, 0, 19);
+        var slots = new List<AiOpponentSlot>(aiCount);
+        var installedPool = race.OpponentCarIds
+            .Where(id => _catalogById.ContainsKey(id))
+            .ToList();
+
+        for (var i = 1; i <= aiCount; i++)
+        {
+            var carId = installedPool.Count > 0
+                ? installedPool[(i - 1) % installedPool.Count]
+                : playerCarId;
+
+            var skins = _catalogById.TryGetValue(carId, out var info)
+                ? info.AvailableSkins
+                : playerSkins;
+            var skinId = skins.Count > 0 ? skins[i % skins.Count] : string.Empty;
+
+            slots.Add(new AiOpponentSlot(carId, skinId, $"AI Driver {i}"));
+        }
+
+        return slots;
     }
 
     private async void CareerLaunchButton_Click(object sender, RoutedEventArgs e)
@@ -716,7 +1335,11 @@ public partial class MainWindow : Window
         return true;
     }
 
-    private async Task LaunchRaceAsync(TestRaceConfig config, bool isCareerRace, string carDisplayName)
+    private async Task LaunchRaceAsync(
+        TestRaceConfig config,
+        bool isCareerRace,
+        string carDisplayName,
+        ChampionshipRaceContext? championshipContext = null)
     {
         try
         {
@@ -724,7 +1347,9 @@ public partial class MainWindow : Window
             _iniWriter.Write(config);
 
             var layoutDisplay = string.IsNullOrEmpty(config.TrackConfigId) ? DefaultLayoutLabel : config.TrackConfigId;
-            var modeLabel = isCareerRace ? "Career" : "Test";
+            var modeLabel = championshipContext is not null
+                ? $"Championship ({championshipContext.Championship.Name})"
+                : (isCareerRace ? "Career" : "Test");
             _log.Info($"race.ini written to {_iniWriter.GetRaceIniPath()}");
             _log.Info($"{modeLabel} session: {carDisplayName} (skin: '{config.SkinId}') @ {config.TrackId}/{layoutDisplay}, weather: {config.WeatherId}, {config.Laps} lap(s), {config.AiCount} AI @ {config.AiLevel}%, P{config.StartingPosition}.");
 
@@ -741,7 +1366,7 @@ public partial class MainWindow : Window
             var exeName = Path.GetFileName(starterExe);
             _log.Info($"Started {exeName} (PID {process.Id}).");
 
-            await MonitorSessionAsync(process, exeName, lastSnapshot, config, isCareerRace, carDisplayName, ct);
+            await MonitorSessionAsync(process, exeName, lastSnapshot, config, isCareerRace, carDisplayName, championshipContext, ct);
         }
         catch (OperationCanceledException)
         {
@@ -760,6 +1385,7 @@ public partial class MainWindow : Window
         TestRaceConfig config,
         bool isCareerRace,
         string carDisplayName,
+        ChampionshipRaceContext? championshipContext,
         CancellationToken ct)
     {
         var resultLogged = false;
@@ -776,9 +1402,8 @@ public partial class MainWindow : Window
 
             if (fileChanged)
             {
-                // Brief settle delay in case Assetto Corsa is still flushing race_out.json.
                 await Task.Delay(300, ct);
-                if (TryLogUpdatedResult(ref lastSnapshot, config, isCareerRace, carDisplayName, ref careerRewardApplied))
+                if (TryLogUpdatedResult(ref lastSnapshot, config, isCareerRace, carDisplayName, championshipContext, ref careerRewardApplied))
                 {
                     resultLogged = true;
                     resultDetectedAtUtc ??= DateTime.UtcNow;
@@ -788,7 +1413,7 @@ public partial class MainWindow : Window
             if (process.HasExited)
             {
                 await Task.Delay(300, ct);
-                if (TryLogUpdatedResult(ref lastSnapshot, config, isCareerRace, carDisplayName, ref careerRewardApplied))
+                if (TryLogUpdatedResult(ref lastSnapshot, config, isCareerRace, carDisplayName, championshipContext, ref careerRewardApplied))
                 {
                     resultLogged = true;
                 }
@@ -825,6 +1450,7 @@ public partial class MainWindow : Window
         TestRaceConfig config,
         bool isCareerRace,
         string carDisplayName,
+        ChampionshipRaceContext? championshipContext,
         ref bool careerRewardApplied)
     {
         try
@@ -841,8 +1467,23 @@ public partial class MainWindow : Window
             if (isCareerRace && !careerRewardApplied && result.Standings.Count > 0)
             {
                 careerRewardApplied = true;
-                var (breakdown, _) = _careerService.RecordRaceResult(config, carDisplayName, result);
-                _log.Info($"Career reward: {breakdown.Summary} (Balance: {_careerService.Profile.Credits:N0} Cr)");
+                var outcome = _careerService.RecordRaceResult(
+                    config,
+                    carDisplayName,
+                    result,
+                    championshipContext?.Championship,
+                    championshipContext?.Race,
+                    _catalogById);
+
+                _log.Info($"Career reward: {outcome.Breakdown.Summary} (Balance: {_careerService.Profile.Credits:N0} Cr)");
+
+                if (outcome.ChampionshipCompletion is { } champ)
+                {
+                    var prizeText = champ.PrizeMoney > 0 ? $", +{champ.PrizeMoney:N0} Cr prize money" : string.Empty;
+                    var carText = !string.IsNullOrWhiteSpace(champ.PrizeCarId) ? $", Prize Car won: {champ.PrizeCarId}" : string.Empty;
+                    _log.Info($"Championship complete: {champ.ChampionshipName} — Finished P{champ.FinalStanding} ({champ.TotalPoints} pts){prizeText}{carText}!");
+                }
+
                 RefreshAllCareerViews(selectCarId: config.CarId);
             }
 
@@ -850,7 +1491,6 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is IOException or JsonException)
         {
-            // File may still be written by acs.exe; the next poll tick will retry.
             return false;
         }
         catch (Exception ex)
@@ -886,6 +1526,116 @@ public partial class MainWindow : Window
         }
     }
 
+    private Dictionary<string, CareerCarEntry> GetPackCarsById()
+    {
+        if (_careerService.ActivePackage is null)
+        {
+            return new Dictionary<string, CareerCarEntry>(StringComparer.OrdinalIgnoreCase);
+        }
+
+        var map = new Dictionary<string, CareerCarEntry>(StringComparer.OrdinalIgnoreCase);
+        foreach (var car in _careerService.ActivePackage.CarList.Cars)
+        {
+            if (!string.IsNullOrWhiteSpace(car.CarId))
+            {
+                map[car.CarId] = car;
+            }
+        }
+
+        return map;
+    }
+
+    private int GetCatalogPriceForCar(string carId)
+    {
+        if (GetPackCarsById().TryGetValue(carId, out var packCar))
+        {
+            return packCar.Price;
+        }
+
+        return _catalogById.TryGetValue(carId, out var info) ? info.Price : 0;
+    }
+
+    private static string FormatEntryConditions(RaceEntryConditions c)
+    {
+        if (!c.HasAnyRestriction)
+        {
+            return "Open to all cars";
+        }
+
+        var parts = new List<string>();
+        if (c.AllowedCountries.Count > 0) parts.Add($"Country: {string.Join("/", c.AllowedCountries)}");
+        if (c.AllowedBrands.Count > 0) parts.Add($"Brand: {string.Join("/", c.AllowedBrands)}");
+        if (c.AllowedClasses.Count > 0) parts.Add($"Class: {string.Join("/", c.AllowedClasses)}");
+        if (c.AllowedDrivetrains.Count > 0) parts.Add($"Drivetrain: {string.Join("/", c.AllowedDrivetrains)}");
+        if (c.RequiredTags.Count > 0) parts.Add($"Tags: {string.Join("/", c.RequiredTags)}");
+        if (c.MinBhp.HasValue || c.MaxBhp.HasValue) parts.Add($"BHP: {c.MinBhp?.ToString() ?? "0"}-{c.MaxBhp?.ToString() ?? "∞"}");
+        if (c.MinWeightKg.HasValue || c.MaxWeightKg.HasValue) parts.Add($"Weight: {c.MinWeightKg?.ToString() ?? "0"}-{c.MaxWeightKg?.ToString() ?? "∞"} kg");
+        if (c.MinYear.HasValue || c.MaxYear.HasValue) parts.Add($"Year: {c.MinYear?.ToString() ?? "*"}-{c.MaxYear?.ToString() ?? "*"}");
+        if (c.AllowedCarIds.Count > 0) parts.Add($"Allowed IDs: {string.Join(", ", c.AllowedCarIds)}");
+        if (c.ExcludedCarIds.Count > 0) parts.Add($"Excluded: {string.Join(", ", c.ExcludedCarIds)}");
+        return string.Join(" | ", parts);
+    }
+
+    private sealed record ChampionshipRaceContext(ChampionshipDefinition Championship, ChampionshipRace Race);
+
+    private sealed class ChampionshipListItem
+    {
+        public ChampionshipListItem(ChampionshipFileEntry entry, ChampionshipProgress? progress)
+        {
+            Entry = entry;
+            var def = entry.Definition;
+            Name = def.Name;
+            Subtitle = $"{def.Category} • {def.Races.Count} race(s) • Diff {def.Difficulty}";
+
+            if (progress?.ActiveRun is { } run)
+            {
+                StatusText = $"In Progress: Race {run.NextRaceIndex + 1}/{def.Races.Count} ({run.PlayerPoints} pts)";
+            }
+            else if (progress is { Completions: > 0 })
+            {
+                var best = progress.BestStanding.HasValue ? $"Best P{progress.BestStanding.Value}" : "Completed";
+                StatusText = $"{best} ({progress.Completions}x)";
+            }
+            else
+            {
+                StatusText = "Not started";
+            }
+        }
+
+        public ChampionshipFileEntry Entry { get; }
+        public string Name { get; }
+        public string Subtitle { get; }
+        public string StatusText { get; }
+    }
+
+    private sealed class ChampionshipRaceRow
+    {
+        public ChampionshipRaceRow(int number, ChampionshipRace race, string statusDisplay)
+        {
+            Number = number;
+            Name = race.Name;
+            TrackDisplay = string.IsNullOrEmpty(race.TrackConfigId)
+                ? race.TrackId
+                : $"{race.TrackId} ({race.TrackConfigId})";
+            Laps = race.Laps;
+            AiDisplay = race.AiCount > 0 ? $"{race.AiCount} @ {race.AiLevel}%" : "Solo";
+            ConditionsDisplay = $"{race.WeatherId}, {race.TimeOfDay}";
+            FirstPrizeDisplay = $"{race.Payouts.First:N0} Cr";
+            StatusDisplay = statusDisplay;
+        }
+
+        public int Number { get; }
+        public string Name { get; }
+        public string TrackDisplay { get; }
+        public int Laps { get; }
+        public string AiDisplay { get; }
+        public string ConditionsDisplay { get; }
+        public string FirstPrizeDisplay { get; }
+        public string StatusDisplay { get; }
+    }
+
+    private sealed record StandingRow(int Rank, string DriverName, int Points);
+
     private sealed class GarageCarItem
     {
         public required string CarId { get; init; }
@@ -893,6 +1643,7 @@ public partial class MainWindow : Window
         public required string Brand { get; init; }
         public required string CarClass { get; init; }
         public required string BhpText { get; init; }
+        public required string AcquiredFrom { get; init; }
         public required string PreferredSkinId { get; init; }
         public required int Races { get; init; }
         public required int Wins { get; init; }
@@ -908,19 +1659,66 @@ public partial class MainWindow : Window
     {
         public DealershipRow(CarInfo car, bool isOwned)
         {
-            Car = car;
+            InstalledCar = car;
             IsOwned = isOwned;
+            CarId = car.CarId;
+            DisplayName = car.DisplayName;
+            Brand = car.Brand;
+            CarClass = car.CarClass;
+            BhpText = car.BhpText;
+            WeightText = car.WeightText;
+            NewPriceDisplay = $"{car.Price:N0} Cr";
+            AftermarketPriceDisplay = "-";
+            StatusText = isOwned ? "Owned" : string.Empty;
         }
 
-        public CarInfo Car { get; }
+        public DealershipRow(CareerCarEntry entry, CarInfo? installed, bool isOwned)
+        {
+            CareerEntry = entry;
+            InstalledCar = installed;
+            IsOwned = isOwned;
+            CarId = entry.CarId;
+            DisplayName = !string.IsNullOrWhiteSpace(entry.DisplayName)
+                ? entry.DisplayName
+                : (installed?.DisplayName ?? entry.CarId);
+            Brand = !string.IsNullOrWhiteSpace(entry.Brand) ? entry.Brand : (installed?.Brand ?? string.Empty);
+            CarClass = !string.IsNullOrWhiteSpace(entry.CarClass) ? entry.CarClass : (installed?.CarClass ?? "-");
+            BhpText = entry.Bhp.HasValue ? $"{entry.Bhp.Value} bhp" : (installed?.BhpText ?? "-");
+            WeightText = entry.WeightKg.HasValue ? $"{entry.WeightKg.Value} kg" : (installed?.WeightText ?? "-");
+
+            NewPriceDisplay = entry.CanBuyNew ? $"{entry.Price:N0} Cr" : "-";
+            AftermarketPriceDisplay = entry.CanBuyAftermarket ? $"{entry.EffectiveAftermarketPrice:N0} Cr" : "-";
+
+            if (isOwned)
+            {
+                StatusText = "Owned";
+            }
+            else if (installed is null)
+            {
+                StatusText = "Not Installed";
+            }
+            else if (entry.Availability == CarAvailability.PrizeOnly)
+            {
+                StatusText = "Prize Only";
+            }
+            else
+            {
+                StatusText = string.Empty;
+            }
+        }
+
+        public CareerCarEntry? CareerEntry { get; }
+        public CarInfo? InstalledCar { get; }
         public bool IsOwned { get; }
-        public string StatusText => IsOwned ? "Owned" : string.Empty;
-        public string DisplayName => Car.DisplayName;
-        public string Brand => Car.Brand;
-        public string CarClass => Car.CarClass;
-        public string BhpText => Car.BhpText;
-        public string WeightText => Car.WeightText;
-        public string PriceDisplay => $"{Car.Price:N0} Cr";
+        public string CarId { get; }
+        public string StatusText { get; }
+        public string DisplayName { get; }
+        public string Brand { get; }
+        public string CarClass { get; }
+        public string BhpText { get; }
+        public string WeightText { get; }
+        public string NewPriceDisplay { get; }
+        public string AftermarketPriceDisplay { get; }
     }
 
     private sealed class HistoryRow
@@ -928,6 +1726,9 @@ public partial class MainWindow : Window
         public HistoryRow(CareerRaceRecord record)
         {
             DateDisplay = record.CompletedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+            EventDisplay = !string.IsNullOrWhiteSpace(record.ChampionshipName)
+                ? $"{record.ChampionshipName} — {record.RaceName}"
+                : "Single Race";
             CarName = string.IsNullOrWhiteSpace(record.CarName) ? record.CarId : record.CarName;
             TrackDisplay = string.IsNullOrWhiteSpace(record.TrackConfigId)
                 ? record.TrackId
@@ -941,6 +1742,7 @@ public partial class MainWindow : Window
         }
 
         public string DateDisplay { get; }
+        public string EventDisplay { get; }
         public string CarName { get; }
         public string TrackDisplay { get; }
         public string FinishDisplay { get; }

@@ -1,7 +1,8 @@
 namespace AcCareerLauncher.Models;
 
 /// <summary>
-/// Everything needed to build a race session: player car/skin, track/layout, weather, laps, and AI grid.
+/// Everything needed to build a race session: player car/skin, track/layout, weather, lighting,
+/// temperature, wind, track grip, laps, and AI grid.
 /// </summary>
 public class TestRaceConfig
 {
@@ -13,8 +14,20 @@ public class TestRaceConfig
     public int Laps { get; init; } = 2;
     public int AiCount { get; init; } = 3;
     public int AiLevel { get; init; } = 90;
+    public int AiAggression { get; init; } = 0;
     public int StartingPosition { get; init; } = 1;
     public string DriverName { get; init; } = "Player";
     public string SessionName { get; init; } = "Test Race";
+    public int SunAngle { get; init; } = 16;
+    public double TimeMultiplier { get; init; } = 1.0;
+    public int AmbientTempC { get; init; } = 20;
+    public int RoadTempC { get; init; } = 26;
+    public int WindSpeedMinKmh { get; init; } = 0;
+    public int WindSpeedMaxKmh { get; init; } = 0;
+    public int WindDirectionDeg { get; init; } = 0;
+    public int TrackGripPercent { get; init; } = 98;
     public IReadOnlyList<string> AvailableSkins { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<AiOpponentSlot> AiOpponents { get; init; } = Array.Empty<AiOpponentSlot>();
 }
+
+public sealed record AiOpponentSlot(string CarId, string SkinId, string DriverName);
