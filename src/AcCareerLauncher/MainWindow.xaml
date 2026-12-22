@@ -270,6 +270,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
                     <DataGrid x:Name="GarageGrid" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True"
@@ -295,6 +296,47 @@
                         <Button x:Name="SellCarButton" Content="Sell Selected Car" Padding="12,6" Margin="8,0,0,0"
                                 IsEnabled="False" Click="SellCarButton_Click"/>
                     </StackPanel>
+
+                    <GroupBox Grid.Row="2" Header="Tuning" Margin="0,10,0,0" Padding="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <UniformGrid Grid.Row="0" Columns="5">
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Engine"/>
+                                    <ComboBox x:Name="TuneEngineCombo" SelectionChanged="TuningInputs_Changed"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Turbo"/>
+                                    <ComboBox x:Name="TuneTurboCombo" SelectionChanged="TuningInputs_Changed"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Gearbox"/>
+                                    <ComboBox x:Name="TuneGearboxCombo" SelectionChanged="TuningInputs_Changed"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Weight Reduction"/>
+                                    <ComboBox x:Name="TuneWeightCombo" SelectionChanged="TuningInputs_Changed"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,0">
+                                    <TextBlock Text="Tires"/>
+                                    <ComboBox x:Name="TuneTiresCombo" SelectionChanged="TuningInputs_Changed"/>
+                                </StackPanel>
+                            </UniformGrid>
+
+                            <DockPanel Grid.Row="1" Margin="0,10,0,0" LastChildFill="True">
+                                <Button x:Name="ApplyTuningButton" DockPanel.Dock="Left" Content="Apply Tuning" Padding="12,6"
+                                        IsEnabled="False" Click="ApplyTuningButton_Click"/>
+                                <Button x:Name="ResetTuningButton" DockPanel.Dock="Left" Content="Reset to Stock" Padding="12,6"
+                                        Margin="8,0,0,0" IsEnabled="False" Click="ResetTuningButton_Click"/>
+                                <TextBlock x:Name="TuningCostText" VerticalAlignment="Center" Margin="12,0,0,0"
+                                           Foreground="Gray" Text="Select a car to configure its tuning."/>
+                            </DockPanel>
+                        </Grid>
+                    </GroupBox>
                 </Grid>
             </TabItem>
 

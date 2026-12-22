@@ -231,6 +231,88 @@ public class CareerService
         return true;
     }
 
+    public bool TrySpendCredits(int amount, out string error)
+    {
+        if (amount < 0)
+        {
+            error = "Credit amount cannot be negative.";
+            return false;
+        }
+
+        if (Profile.Credits < amount)
+        {
+            error = $"Not enough credits (need {amount:N0} Cr, have {Profile.Credits:N0} Cr).";
+            return false;
+        }
+
+        Profile.Credits -= amount;
+        Save();
+        error = string.Empty;
+        return true;
+    }
+
+    /// <summary>
+    /// Applies a tuning configuration to an owned car: charges the cost delta over current tuning,
+    /// builds/updates the clone folder via TuningService, and persists OwnedCar.Tuning.
+    /// On failure nothing is charged and no state is changed.
+    /// </summary>
+    public bool TryApplyTuning(string acRoot, string carId, TunedCarState desired, string? displayName, out int cost, out string error)
+    {
+        cost = 0;
+        var owned = GetOwnedCar(carId);
+        if (owned is null)
+        {
+            error = "Car is not in your garage.";
+            return false;
+        }
+
+        var currentCost = TuningPricing.TotalCost(owned.PurchasePrice, owned.Tuning);
+        var desiredCost = TuningPricing.TotalCost(owned.PurchasePrice, desired);
+        cost = Math.Max(0, desiredCost - currentCost);
+
+        if (Profile.Credits < cost)
+        {
+            error = $"Not enough credits for tuning (need {cost:N0} Cr, have {Profile.Credits:N0} Cr).";
+            return false;
+        }
+
+        var tuningService = new TuningService();
+        desired.BaseCarId = carId;
+        var applyResult = tuningService.Apply(acRoot, carId, desired, displayName);
+        if (!applyResult.Success)
+        {
+            error = applyResult.Error ?? "Tuning apply failed.";
+            return false;
+        }
+
+        // Remove the previous clone if the new configuration moved to a different folder.
+        if (owned.Tuning is not null
+            && !string.Equals(owned.Tuning.CloneCarId, desired.CloneCarId, StringComparison.OrdinalIgnoreCase))
+        {
+            tuningService.ResetToStock(acRoot, owned.Tuning.CloneCarId);
+        }
+
+        Profile.Credits -= cost;
+        owned.Tuning = desired;
+        Save();
+
+        error = string.Empty;
+        return true;
+    }
+
+    public void ResetTuning(string acRoot, string carId)
+    {
+        var owned = GetOwnedCar(carId);
+        if (owned?.Tuning is null)
+        {
+            return;
+        }
+
+        new TuningService().ResetToStock(acRoot, owned.Tuning.CloneCarId);
+        owned.Tuning = null;
+        Save();
+    }
+
     public void SetPreferredSkin(string carId, string skinId)
     {
         var owned = GetOwnedCar(carId);
@@ -328,7 +410,7 @@ public class CareerService
             Profile.Podiums++;
         }
 
-        var owned = GetOwnedCar(config.CarId);
+        var owned = GetOwnedCar(config.EffectiveCarId);
         if (owned is not null)
         {
             owned.Races++;
@@ -350,7 +432,7 @@ public class CareerService
             ChampionshipName = championship?.Name,
             RaceId = championshipRace?.Id,
             RaceName = championshipRace?.Name,
-            CarId = config.CarId,
+            CarId = config.EffectiveCarId,
             CarName = carDisplayName,
             TrackId = config.TrackId,
             TrackConfigId = config.TrackConfigId,
@@ -375,7 +457,7 @@ public class CareerService
         ChampionshipCompletionSummary? champSummary = null;
         if (championship is not null && championshipRace is not null)
         {
-            champSummary = UpdateChampionshipProgress(championship, championshipRace, result, breakdown.TotalCredits, installedCarsById);
+            champSummary = UpdateChampionshipProgress(championship, championshipRace, result, breakdown.TotalCredits, installedCarsById, config.EffectiveCarId);
         }
 
         Save();
@@ -387,7 +469,8 @@ public class CareerService
         ChampionshipRace race,
         RaceResult result,
         int creditsEarned,
-        IReadOnlyDictionary<string, CarInfo>? installedCarsById)
+        IReadOnlyDictionary<string, CarInfo>? installedCarsById,
+        string recordedCarId)
     {
         var player = result.PlayerResult;
         if (player is null)
@@ -396,7 +479,8 @@ public class CareerService
         }
 
         var progress = GetOrCreateChampionshipProgress(championship.Id);
-        progress.ActiveRun ??= new ActiveChampionshipRun { CarId = player.CarId, NextRaceIndex = 0 };
+        // race_out.json reports the clone car id; career progress must track the base car.
+        progress.ActiveRun ??= new ActiveChampionshipRun { CarId = recordedCarId, NextRaceIndex = 0 };
         var run = progress.ActiveRun;
 
         var pointsEarned = RewardCalculator.GetChampionshipPoints(player.Position);

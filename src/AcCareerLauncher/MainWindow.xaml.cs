@@ -63,6 +63,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
         CareerStartPosCombo.Items.Add(StartBackLabel);
         CareerStartPosCombo.SelectedIndex = 2;
 
+        InitTuningCombos();
+
         if (!string.IsNullOrWhiteSpace(_settings.AcRootPath))
         {
             AcPathBox.Text = _settings.AcRootPath;
@@ -340,6 +342,170 @@ public partial class MainWindow : Window, IGraphicalCareerHost
         var hasSelection = GarageGrid.SelectedItem is GarageCarItem;
         SelectGarageCarButton.IsEnabled = hasSelection;
         SellCarButton.IsEnabled = hasSelection;
+        RefreshTuningPanel();
+    }
+
+    private static readonly string[] EngineStageLabels = { "Stock", "Stage 1", "Stage 2", "Stage 3" };
+    private static readonly string[] TurboLabels = { "None", "Street", "Sport", "Race" };
+    private static readonly string[] GearboxLabels = { "Stock", "Close-Ratio", "Fully Customizable" };
+    private static readonly string[] WeightLabels = { "Stock", "-5%", "-10%", "-16%" };
+    private static readonly string[] TireLabels = { "Stock", "Street", "Semi-Slick", "Slick" };
+
+    private void InitTuningCombos()
+    {
+        _suppressUiEvents = true;
+        try
+        {
+            foreach (var combo in new[] { TuneEngineCombo, TuneTurboCombo, TuneGearboxCombo, TuneWeightCombo, TuneTiresCombo })
+            {
+                combo.Items.Clear();
+            }
+
+            foreach (var label in EngineStageLabels) TuneEngineCombo.Items.Add(label);
+            foreach (var label in TurboLabels) TuneTurboCombo.Items.Add(label);
+            foreach (var label in GearboxLabels) TuneGearboxCombo.Items.Add(label);
+            foreach (var label in WeightLabels) TuneWeightCombo.Items.Add(label);
+            foreach (var label in TireLabels) TuneTiresCombo.Items.Add(label);
+
+            TuneEngineCombo.SelectedIndex = 0;
+            TuneTurboCombo.SelectedIndex = 0;
+            TuneGearboxCombo.SelectedIndex = 0;
+            TuneWeightCombo.SelectedIndex = 0;
+            TuneTiresCombo.SelectedIndex = 0;
+        }
+        finally
+        {
+            _suppressUiEvents = false;
+        }
+    }
+
+    private void RefreshTuningPanel()
+    {
+        var selected = GarageGrid.SelectedItem as GarageCarItem;
+        ApplyTuningButton.IsEnabled = selected is not null && _hasValidAcRoot;
+        ResetTuningButton.IsEnabled = selected?.Tuning is { CloneCarId.Length: > 0 };
+
+        _suppressUiEvents = true;
+        try
+        {
+            var tuning = selected?.Tuning;
+            TuneEngineCombo.SelectedIndex = Math.Clamp(tuning?.EngineStage ?? 0, 0, TuningPricing.MaxEngineStage);
+            TuneTurboCombo.SelectedIndex = Math.Clamp((int)(tuning?.Turbo ?? TurboLevel.None), 0, TurboLabels.Length - 1);
+            TuneGearboxCombo.SelectedIndex = Math.Clamp((int)(tuning?.Gearbox ?? GearboxType.Stock), 0, GearboxLabels.Length - 1);
+            TuneWeightCombo.SelectedIndex = Math.Clamp(tuning?.WeightReductionStage ?? 0, 0, TuningPricing.MaxWeightReductionStage);
+            TuneTiresCombo.SelectedIndex = Math.Clamp((int)(tuning?.Tires ?? TireCompoundLevel.Stock), 0, TireLabels.Length - 1);
+        }
+        finally
+        {
+            _suppressUiEvents = false;
+        }
+
+        UpdateTuningCostText();
+    }
+
+    private void TuningInputs_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_suppressUiEvents)
+        {
+            UpdateTuningCostText();
+        }
+    }
+
+    private void UpdateTuningCostText()
+    {
+        if (GarageGrid.SelectedItem is not GarageCarItem selected)
+        {
+            return;
+        }
+
+        var desired = BuildDesiredTuning(selected.CarId);
+        var delta = Math.Max(0,
+            TuningPricing.TotalCost(selected.CatalogPrice, desired)
+            - TuningPricing.TotalCost(selected.CatalogPrice, selected.Tuning));
+
+        TuningCostText.Text = delta == 0
+            ? "No changes to apply."
+            : $"Upgrade cost: {delta:N0} Cr (Balance: {_careerService.Profile.Credits:N0} Cr)";
+    }
+
+    private TunedCarState BuildDesiredTuning(string baseCarId) => new()
+    {
+        BaseCarId = baseCarId,
+        CloneCarId = _careerService.GetOwnedCar(baseCarId)?.Tuning?.CloneCarId ?? string.Empty,
+        EngineStage = Math.Clamp(TuneEngineCombo.SelectedIndex, 0, TuningPricing.MaxEngineStage),
+        Turbo = (TurboLevel)Math.Clamp(TuneTurboCombo.SelectedIndex, 0, TurboLabels.Length - 1),
+        Gearbox = (GearboxType)Math.Clamp(TuneGearboxCombo.SelectedIndex, 0, GearboxLabels.Length - 1),
+        WeightReductionStage = Math.Clamp(TuneWeightCombo.SelectedIndex, 0, TuningPricing.MaxWeightReductionStage),
+        Tires = (TireCompoundLevel)Math.Clamp(TuneTiresCombo.SelectedIndex, 0, TireLabels.Length - 1)
+    };
+
+    private void ApplyTuningButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (GarageGrid.SelectedItem is not GarageCarItem selected)
+        {
+            return;
+        }
+
+        var acRoot = AcPathBox.Text.Trim();
+        var desired = BuildDesiredTuning(selected.CarId);
+        var ok = _careerService.TryApplyTuning(acRoot, selected.CarId, desired, selected.DisplayName, out var cost, out var error);
+        if (!ok)
+        {
+            _log.Error($"Tuning failed: {error}");
+            return;
+        }
+
+        _log.Info(cost == 0
+            ? $"Tuning applied to {selected.DisplayName} (no charge)."
+            : $"Tuning applied to {selected.DisplayName} for {cost:N0} Cr.");
+
+        RefreshAllCareerViews(selectCarId: selected.CarId);
+    }
+
+    private void ResetTuningButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (GarageGrid.SelectedItem is not GarageCarItem selected)
+        {
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            this,
+            $"Reset {selected.DisplayName} to stock? Tuning upgrades will be removed (no refund).",
+            "Reset Tuning",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (confirm != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        _careerService.ResetTuning(AcPathBox.Text.Trim(), selected.CarId);
+        _log.Info($"Tuning reset to stock for {selected.DisplayName}.");
+        RefreshAllCareerViews(selectCarId: selected.CarId);
+    }
+
+    /// <summary>
+    /// Returns the tuned clone folder id when the car has applied tuning whose clone still exists,
+    /// otherwise falls back to the stock car id (logged as an error).
+    /// </summary>
+    private string ResolveRaceCarId(string baseCarId)
+    {
+        var tuning = _careerService.GetOwnedCar(baseCarId)?.Tuning;
+        if (tuning is null || string.IsNullOrWhiteSpace(tuning.CloneCarId))
+        {
+            return baseCarId;
+        }
+
+        var cloneDir = Path.Combine(AcPathBox.Text.Trim(), "content", "cars", tuning.CloneCarId);
+        if (Directory.Exists(cloneDir))
+        {
+            return tuning.CloneCarId;
+        }
+
+        _log.Error($"Tuned clone '{tuning.CloneCarId}' is missing; launching with the stock car instead.");
+        return baseCarId;
     }
 
     private void SelectGarageCarButton_Click(object sender, RoutedEventArgs e)
@@ -505,7 +671,10 @@ public partial class MainWindow : Window, IGraphicalCareerHost
 
     private void PopulateContent(string acRoot)
     {
-        _catalog = _catalogService.LoadCarCatalog(acRoot);
+        // Tuning clones live in content/cars but must never appear as buyable/drivable catalog entries.
+        _catalog = _catalogService.LoadCarCatalog(acRoot)
+            .Where(c => !TuningService.IsTuningCloneId(c.CarId))
+            .ToList();
         _catalogById = _catalog.ToDictionary(c => c.CarId, StringComparer.OrdinalIgnoreCase);
         var trackCatalog = _catalogService.LoadTrackCatalog(acRoot);
         _tracksByKey = trackCatalog
@@ -520,6 +689,11 @@ public partial class MainWindow : Window, IGraphicalCareerHost
         CarCombo.Items.Clear();
         foreach (var car in _pathService.ListCars(acRoot))
         {
+            if (TuningService.IsTuningCloneId(car))
+            {
+                continue;
+            }
+
             CarCombo.Items.Add(car);
         }
 
@@ -743,7 +917,9 @@ public partial class MainWindow : Window, IGraphicalCareerHost
                 Wins = owned.Wins,
                 BestFinishDisplay = owned.BestFinish.HasValue ? $"P{owned.BestFinish.Value}" : "-",
                 SellValueDisplay = $"{sellValue:N0} Cr",
-                AvailableSkins = info?.AvailableSkins ?? Array.Empty<string>()
+                AvailableSkins = info?.AvailableSkins ?? Array.Empty<string>(),
+                CatalogPrice = catalogPrice,
+                Tuning = owned.Tuning
             });
         }
 
@@ -1167,7 +1343,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
 
         var config = new TestRaceConfig
         {
-            CarId = carItem.CarId,
+            CarId = ResolveRaceCarId(carItem.CarId),
+            RecordedCarId = carItem.CarId,
             SkinId = skinId,
             TrackId = race.TrackId,
             TrackConfigId = race.TrackConfigId,
@@ -1264,7 +1441,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
 
         var config = new TestRaceConfig
         {
-            CarId = carItem.CarId,
+            CarId = ResolveRaceCarId(carItem.CarId),
+            RecordedCarId = carItem.CarId,
             SkinId = skinId,
             TrackId = trackId,
             TrackConfigId = trackConfigId,
@@ -1502,7 +1680,7 @@ public partial class MainWindow : Window, IGraphicalCareerHost
                     _log.Info($"Championship complete: {champ.ChampionshipName} — Finished P{champ.FinalStanding} ({champ.TotalPoints} pts){prizeText}{carText}!");
                 }
 
-                RefreshAllCareerViews(selectCarId: config.CarId);
+                RefreshAllCareerViews(selectCarId: config.EffectiveCarId);
             }
 
             return true;
@@ -1668,6 +1846,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
         public required string BestFinishDisplay { get; init; }
         public required string SellValueDisplay { get; init; }
         public required IReadOnlyList<string> AvailableSkins { get; init; }
+        public required int CatalogPrice { get; init; }
+        public TunedCarState? Tuning { get; init; }
 
         public string DisplayLabel => string.IsNullOrWhiteSpace(Brand) ? DisplayName : $"{DisplayName} ({Brand})";
         public string PreferredSkinDisplay => string.IsNullOrWhiteSpace(PreferredSkinId) ? "(default)" : PreferredSkinId;
@@ -1919,7 +2099,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
 
         var config = new TestRaceConfig
         {
-            CarId = carId,
+            CarId = ResolveRaceCarId(carId),
+            RecordedCarId = carId,
             SkinId = resolvedSkin,
             TrackId = race.TrackId,
             TrackConfigId = race.TrackConfigId,
@@ -1974,7 +2155,8 @@ public partial class MainWindow : Window, IGraphicalCareerHost
 
         var config = new TestRaceConfig
         {
-            CarId = carId,
+            CarId = ResolveRaceCarId(carId),
+            RecordedCarId = carId,
             SkinId = resolvedSkin,
             TrackId = trackId,
             TrackConfigId = configId,

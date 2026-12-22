@@ -7,6 +7,11 @@ namespace AcCareerLauncher.Models;
 public class TestRaceConfig
 {
     public required string CarId { get; init; }
+    /// <summary>
+    /// Base (stock) car id to record in career history when CarId points at a tuning clone.
+    /// Null means CarId itself is the recorded car.
+    /// </summary>
+    public string? RecordedCarId { get; init; }
     public required string SkinId { get; init; }
     public required string TrackId { get; init; }
     public required string TrackConfigId { get; init; }
@@ -28,6 +33,9 @@ public class TestRaceConfig
     public int TrackGripPercent { get; init; } = 98;
     public IReadOnlyList<string> AvailableSkins { get; init; } = Array.Empty<string>();
     public IReadOnlyList<AiOpponentSlot> AiOpponents { get; init; } = Array.Empty<AiOpponentSlot>();
+
+    /// <summary>Car id used for career persistence (ownership, history, eligibility).</summary>
+    public string EffectiveCarId => string.IsNullOrWhiteSpace(RecordedCarId) ? CarId : RecordedCarId!;
 }
 
 public sealed record AiOpponentSlot(string CarId, string SkinId, string DriverName);

@@ -30,6 +30,10 @@ public class OwnedCar
     public int Races { get; set; }
     public int Wins { get; set; }
     public int? BestFinish { get; set; }
+    /// <summary>
+    /// Active tuning configuration (null = stock car, no clone folder).
+    /// </summary>
+    public TunedCarState? Tuning { get; set; }
 }
 
 public class ChampionshipProgress
